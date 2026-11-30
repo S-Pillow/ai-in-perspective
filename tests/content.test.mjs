@@ -1109,10 +1109,10 @@ test("AIIP-COPY-STATUS-01 Discover About counters match six published perspectiv
 
 test("News page clearly distinguishes manual featured stories from updated source links", () => {
   const news = read("src/pages/explore/news.astro");
-  assert.match(news, /NEWS_REVIEW_DATE/);
-  assert.match(news, /Last editorial review: <time datetime=\{NEWS_REVIEW_DATE\}>/);
-  assert.match(news, /These five stories are picked and explained by hand/);
-  assert.match(news, /New source links are collected separately below/);
+  assert.doesNotMatch(news, /NEWS_REVIEW_DATE/);
+  assert.match(news, /new headlines don.t replace them automatically/);
+  assert.match(news, /These five stories are chosen and explained by hand/);
+  assert.match(news, /separate, dated collection of source links/);
   assert.match(news, /const latestArticles = getVisibleFeedArticles/);
 });
 
