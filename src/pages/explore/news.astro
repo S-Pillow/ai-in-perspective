@@ -19,6 +19,18 @@ const snapshotDigest = createHash("sha256").update(JSON.stringify(feedSnapshot))
 const latestArticles = getVisibleFeedArticles(feedSnapshot.articles, ENABLED_NEWS_FEEDS, NEWS_STORIES, 16);
 const feedSourceType = (value) => ({preprint:"Preprint · not peer reviewed by default",company_announcement:"Company announcement · attributed claim",independent_reporting:"Independent reporting",university:"University research report"})[value] ?? "Publisher article";
 const feedStatusLabel = (value) => ({preprint:"Preprint",attributed_primary_source:"Provider report",unreviewed:"Not independently verified",independent_reporting:"Independently reported",corroborated:"Independently corroborated"})[value] ?? "Source link";
+// Original, decorative editorial marks; the visible lens/publisher remains the label.
+const lensMark = (lens) => ({
+  "AI Doing Good": "M12 4v16M4 12h16",
+  "AI Gone Wrong": "M12 3 22 20H2L12 3ZM12 9v5m0 3h.01",
+  "New Models & Tools": "m9 5-7 7 7 7m6-14 7 7-7 7",
+  "Strange & Surprising": "M12 2v20M2 12h20M5 5l14 14M19 5 5 19",
+  "Safety, Policy & Society": "M12 3 21 7v5c0 5-4 8-9 10-5-2-9-5-9-10V7l9-4Zm-4 9 3 3 5-6"
+})[lens] ?? "M4 12h16";
+const publisherMark = (publisher) => ({
+  "MIT News": "MIT", "arXiv": "arX", "The Verge": "TV",
+  "OpenAI": "OA", "Google DeepMind": "DM", "TechCrunch": "TC"
+})[publisher] ?? publisher.split(/\s+/).map((word) => word[0]).join("").slice(0, 3);
 const formatDate = (date) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(date + "T12:00:00Z"));
 ---
 <BaseLayout title="AI News & Perspective | AI in Perspective" description="Explore curated AI stories and attributed publisher links across five editorial lenses, with clear evidence labels and dated source snapshots." bodyClass="exhibit-body">
@@ -58,11 +70,13 @@ const formatDate = (date) => new Intl.DateTimeFormat("en-US", { month: "short", 
 
       <div class="nr-story-grid" data-news-grid>
         <article class="nr-lead" data-news-item data-news-lens={lead.lens}>
-          <p class="nr-lead__kicker">In focus</p>
           <div class="nr-lead__body">
-            <div class="nr-story__top"><span class="nr-story__tag">{lead.lens}</span><span class="nr-story__type">{lead.sourceType}</span></div>
+            <p class="nr-lead__kicker">In focus</p>
+            <div class="nr-story__top"><span class="nr-story__tag"><svg class="nr-lens-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={lensMark(lead.lens)} /></svg>{lead.lens}</span><span class="nr-story__type">{lead.sourceType}</span></div>
             <p class="nr-story__source">{lead.publisher} <span aria-hidden="true">·</span> <time datetime={lead.publishedAt}>{formatDate(lead.publishedAt)}</time></p>
             <h3><a href={lead.url} target="_blank" rel="noopener noreferrer">{lead.title} <span aria-hidden="true">↗</span></a></h3>
+          </div>
+          <div class="nr-lead__detail">
             <p class="nr-story__context">{lead.context}</p>
             <p class="nr-story__evidence"><span class="nr-evidence__mark" aria-hidden="true"></span>{lead.evidenceStatus}</p>
             <a class="nr-story__read" href={lead.url} target="_blank" rel="noopener noreferrer">Read the original at {lead.publisher} <span aria-hidden="true">↗</span></a>
@@ -72,7 +86,7 @@ const formatDate = (date) => new Intl.DateTimeFormat("en-US", { month: "short", 
           {otherStories.map((story) =>
             <article class="nr-item" data-news-item data-news-lens={story.lens}>
               <div class="nr-item__content">
-                <div class="nr-story__top"><span class="nr-story__tag">{story.lens}</span><span class="nr-story__type">{story.sourceType}</span></div>
+                <div class="nr-story__top"><span class="nr-story__tag"><svg class="nr-lens-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={lensMark(story.lens)} /></svg>{story.lens}</span><span class="nr-story__type">{story.sourceType}</span></div>
                 <p class="nr-story__source">{story.publisher} <span aria-hidden="true">·</span> <time datetime={story.publishedAt}>{formatDate(story.publishedAt)}</time></p>
                 <h3><a href={story.url} target="_blank" rel="noopener noreferrer">{story.title} <span aria-hidden="true">↗</span></a></h3>
                 <p class="nr-story__context">{story.context}</p>
@@ -103,12 +117,15 @@ const formatDate = (date) => new Intl.DateTimeFormat("en-US", { month: "short", 
       {latestArticles.length ? (
         <div class="nr-feed__list">
           {latestArticles.map((article) =>
-            <article class="nr-feed__item">
-              <div class="nr-feed__meta"><span>{article.publisher}</span><span>{feedSourceType(article.sourceType)}</span></div>
-              <h3><a href={article.url} target="_blank" rel="noopener noreferrer">{article.title} <span aria-hidden="true">↗</span></a></h3>
-              <div class="nr-feed__bottom">
-                <time datetime={article.publishedAt ?? undefined}>{article.publishedAt ? formatDate(article.publishedAt.slice(0,10)) : "Date not provided"}</time>
-                <span>{feedStatusLabel(article.evidenceStatus)}</span>
+            <article class="nr-feed__item" data-source-type={article.sourceType}>
+              <span class="nr-publisher-mark" aria-hidden="true">{publisherMark(article.publisher)}</span>
+              <div class="nr-feed__body">
+                <div class="nr-feed__meta"><span>{article.publisher}</span><span>{feedSourceType(article.sourceType)}</span></div>
+                <h3><a href={article.url} target="_blank" rel="noopener noreferrer">{article.title} <span aria-hidden="true">↗</span></a></h3>
+                <div class="nr-feed__bottom">
+                  <time datetime={article.publishedAt ?? undefined}>{article.publishedAt ? formatDate(article.publishedAt.slice(0,10)) : "Date not provided"}</time>
+                  <span>{feedStatusLabel(article.evidenceStatus)}</span>
+                </div>
               </div>
             </article>
           )}
