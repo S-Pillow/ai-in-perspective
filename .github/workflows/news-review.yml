@@ -53,7 +53,7 @@ jobs:
           git diff --name-only | awk '$0 != "src/data/news-snapshot.json" { bad=1 } END { exit bad }'
       - name: Validate actual candidate and build
         run: npm run news:check && npm run build
-      - name: Prepare validated private review report
+      - name: Prepare validated public-safe review summary
         id: report
         env:
           RUN_URL: https://github.com/S-Pillow/ai-in-perspective/actions/runs/${{ github.run_id }}
@@ -67,13 +67,15 @@ jobs:
     permissions:
       issues: write
     steps:
-      - name: Record validated review result in private issue 8
+      - name: Record public-safe validated review summary in issue 8
         env:
           GH_TOKEN: ${{ github.token }}
           REPORT_BASE64: ${{ needs.collect.outputs.report }}
         run: |
           set -euo pipefail
-          test "$(gh api repos/S-Pillow/ai-in-perspective --jq '.private')" = true
+          test "$(gh api repos/S-Pillow/ai-in-perspective --jq '.full_name')" = S-Pillow/ai-in-perspective
+          # The issue is public. Only a data-minimized review summary may be posted here.
+          test "$(gh api repos/S-Pillow/ai-in-perspective --jq '.private')" = false
           test "$(gh api repos/S-Pillow/ai-in-perspective/issues/8 --jq '.state')" = open
           test -n "$REPORT_BASE64"
           printf '%s' "$REPORT_BASE64" | base64 --decode > "$RUNNER_TEMP/news-review.md"

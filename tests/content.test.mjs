@@ -1107,6 +1107,15 @@ test("AIIP-COPY-STATUS-01 Discover About counters match six published perspectiv
   assert.doesNotMatch(modal, /Current links|In development|Coming Soon/);
 });
 
+test("News page clearly distinguishes manual featured stories from updated source links", () => {
+  const news = read("src/pages/explore/news.astro");
+  assert.doesNotMatch(news, /NEWS_REVIEW_DATE/);
+  assert.match(news, /new headlines don.t replace them automatically/);
+  assert.match(news, /These five stories are chosen and explained by hand/);
+  assert.match(news, /separate, dated collection of source links/);
+  assert.match(news, /const latestArticles = getVisibleFeedArticles/);
+});
+
 test("AIIP-README-06 keeps all six live Discover perspectives documented", () => {
   const readme = read("README.md");
   const discover = read("public/discover/index.html");
