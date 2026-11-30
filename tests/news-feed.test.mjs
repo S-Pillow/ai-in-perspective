@@ -164,7 +164,7 @@ test("AIIP-NEWS-04B curated items are not duplicated in the balanced visible sou
     canonicalArticleLink("https://news.mit.edu/2026/test?id=2"));
 });
 
-test("AIIP-NEWS-04B news layout is compact and snapshot date shows an explicit UTC time",()=>{
+test("AIIP-NEWS-UI-02 editorial scannability retains readable headlines and explicit UTC snapshot time",()=>{
   const page=readFileSync(new URL("../src/pages/explore/news.astro",import.meta.url),"utf8");
   const css=readFileSync(new URL("../src/styles/news-room.css",import.meta.url),"utf8");
   const stamp=formatSnapshotTimeUtc("2026-11-17T02:59:19.913Z");
@@ -176,11 +176,19 @@ test("AIIP-NEWS-04B news layout is compact and snapshot date shows an explicit U
   assert.match(page,/datetime=\{feedSnapshot.publishedAt \?\? undefined\}/);
   assert.match(page,/formatSnapshotTimeUtc\(feedSnapshot.publishedAt\)/);
   assert.match(css,/\.nr-lead\{[^}]*align-self:start/);
-  assert.match(css,/\.nr-stack\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(css,/\.nr-stories h2,[^{]*\{[^}]*"DM Sans"/);
-  assert.match(css,/\.nr-feed h2\{[^}]*"DM Sans"/);
-  assert.match(css,/@media\(max-width:1100px\)/);
-  assert.match(css,/@media\(max-width:620px\)/);
+  assert.match(css,/\.nr-story-grid\{[^}]*grid-template-columns:1fr/,"lead spans the entire editorial composition");
+  assert.match(css,/\.nr-stack\{[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/,"supporting stories balance beneath the lead");
+  assert.match(css,/@media\(max-width:680px\)\{[\s\S]*?\.nr-stack\{grid-template-columns:1fr/,"supporting stories collapse on mobile");
+  assert.match(page,/class="nr-lens-mark"[^>]*aria-hidden="true"/,"lens symbols supplement visible categories");
+  assert.match(page,/class="nr-publisher-mark" aria-hidden="true"/,"publisher marks supplement visible source names");
+  assert.match(page,/data-source-type=\{article.sourceType\}/);
+  assert.match(css,/\.nr-feed__item\{[^}]*grid-template-columns:48px minmax\(0,1fr\)/);
+  assert.match(css,/\.nr-stories h2,\.nr-feed h2,[^{]*\{[^}]*Georgia/,"editorial section headings share the serif hierarchy");
+  assert.match(css,/\.nr-story__context\{font:400 16px/,"lead context remains readable");
+  assert.match(css,/\.nr-filter\[aria-pressed="true"\]\{[^}]*border-bottom-color:var\(--nr-accent\)/);
+  assert.match(css,/@media\(max-width:680px\)\{[\s\S]*?\.nr-story-grid,\.nr-feed__list,\.nr-sources__list\{grid-template-columns:1fr/);
+  assert.match(css,/\.nr-stack:not\(:has\(>\.nr-item:not\(\[hidden\]\)\)\)\{display:none;\}/,"filtered lead does not leave an empty supporting column");
+  assert.doesNotMatch(page,/nr-lead__ring|nr-lead__cross|nr-item__number/,"decorative placeholder artwork and artificial story numbering removed");
   assert.match(css,/\.nr-lead h3\{font:600[^}]*"DM Sans"/);
   assert.match(css,/\.nr-item h3\{font:600[^}]*"DM Sans"/);
 });
