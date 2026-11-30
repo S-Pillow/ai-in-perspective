@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
-import { NEWS_LENSES, NEWS_SOURCES, NEWS_STORIES, validateEditorialPreview } from "../../data/newsEditorial.mjs";
+import { NEWS_LENSES, NEWS_SOURCES, NEWS_STORIES, NEWS_REVIEW_DATE, validateEditorialPreview } from "../../data/newsEditorial.mjs";
 import savedNewsSnapshot from "../../data/news-snapshot.json";
 import { validateSnapshot } from "../../../scripts/news/feed-core.mjs";
 import { ENABLED_NEWS_FEEDS } from "../../data/newsFeeds.mjs";
@@ -48,7 +48,7 @@ const formatDate = (date) => new Intl.DateTimeFormat("en-US", { month: "short", 
     <section class="nr-stories" id="stories" aria-labelledby="nr-stories-title">
       <div class="nr-stories__heading">
         <div><p class="en-eyebrow">SELECTED STORIES / ORIGINAL SOURCES</p><h2 id="nr-stories-title">Five stories. Five ways to look closer.</h2></div>
-        <p>Research findings, company announcements, and independent reporting don't carry the same kind of evidence. Each story explains which kind you're reading.</p>
+        <p>These five stories are picked and explained by hand; they don't rotate whenever a new headline appears. Last editorial review: <time datetime={NEWS_REVIEW_DATE}>{formatDate(NEWS_REVIEW_DATE)}</time>. New source links are collected separately below.</p>
       </div>
       <div class="nr-filters" role="group" aria-label="Filter stories by perspective">
         <button type="button" class="nr-filter" data-news-filter="All" aria-pressed="true">All stories</button>

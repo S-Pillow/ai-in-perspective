@@ -17,6 +17,19 @@ const ATOM='<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entr
 const a=(source=MIT,link="https://news.mit.edu/2026/test",title="A legitimate paper",time=NOW)=>normalizeArticle({title,link,published:time},source,NOW);
 const resp=(body,{status=200,type="application/rss+xml",headers={}}={})=>new Response(body,{status,headers:{"content-type":type,...headers}});
 const fake=reply=>async()=>reply;
+test("public News review gate records summary without exposing candidate article metadata",()=>{
+  const workflow=readFileSync(new URL("../.github/workflows/news-review.yml",import.meta.url),"utf8");
+  assert.match(workflow,/--jq '\.full_name'\)" = S-Pillow\/ai-in-perspective/);
+  assert.match(workflow,/--jq '\.private'\)" = false/);
+  assert.match(workflow,/issues\/8 --jq '\.state'\)" = open/);
+  assert.match(workflow,/gh issue comment 8 --repo S-Pillow\/ai-in-perspective/);
+  assert.match(workflow,/needs: \[collect, record\]/);
+  assert.match(workflow,/test "\$BASE_SHA" = "\$\(git ls-remote origin refs\/heads\/main \| cut -f1\)"/);
+  assert.match(workflow,/if: needs.collect.outputs.state == 'changed'/);
+  assert.match(workflow,/test "\$\(git diff --cached --name-only\)" = src\/data\/news-snapshot\.json/);
+  assert.match(workflow,/github\.event_name != 'pull_request'/);
+});
+
 test("source allowlist keeps Anthropic and MIT Technology Review disabled",()=>{
   assert.equal(NEWS_FEEDS.length,8);assert.equal(ENABLED_NEWS_FEEDS.length,6);
   assert.equal(NEWS_FEEDS.find(s=>s.id==='techcrunch_ai').enabled,true);
@@ -201,7 +214,9 @@ test("daily review write, no-op and complete failure use an isolated atomic snap
     const report=buildReviewReport(inputs);
     assert.equal(report.state,"changed");
     assert.match(report.body,/Validated candidate. Production delivery is checked separately/);
-    assert.match(report.body,/Proposed snapshot/);
+    assert.match(report.body,/Candidate publication gate/);
+    assert.doesNotMatch(report.body,/Proposed snapshot|<script|new-ai-|https:\/\/news\.mit\.edu\/2026/);
+    assert.doesNotMatch(report.body,/New AI & research/);
     const before=await stat(path);
     const unchanged=await runCli(["--write"],{...options,now:"2026-11-17T14:00:00.000Z"});
     assert.equal(unchanged.state,"unchanged");
@@ -211,10 +226,23 @@ test("daily review write, no-op and complete failure use an isolated atomic snap
     assert.equal(failure.state,"retain_previous");
     assert.equal(await readFile(path,"utf8"),next);
     const retained=buildReviewReport({...inputs,previousText:next,diagnostics:failure});
-    assert.doesNotMatch(retained.body,/Proposed snapshot/);
+    assert.doesNotMatch(retained.body,/Candidate publication gate/);
     assert.match(retained.body,/retained byte-for-byte/);
     assert.throws(()=>buildReviewReport({...inputs,previousText:start,diagnostics:failure}),/collection_count_mismatch|no_op_modified_snapshot/);
   }finally{await rm(dir,{recursive:true,force:true});}
+});
+
+test("public review report excludes new article titles and links while retaining operational counts",()=>{
+  const a=normalizeArticle({title:"Private editorial candidate not yet published",link:"https://news.mit.edu/2026/private-candidate",published:NOW},MIT,NOW);
+  const before=newEmptySnapshot(),candidate={...newEmptySnapshot(),publishedAt:NOW,articles:[a]};
+  const diagnostics={mode:"local_write_only",state:"changed",previousCount:0,nextCount:1,snapshotPublishedAt:NOW,
+    sources:NEWS_FEEDS.map(s=>({sourceId:s.id,state:s.enabled?"ok":"disabled",entries:s.enabled?1:0}))};
+  const report=buildReviewReport({previousText:JSON.stringify(before),candidateText:JSON.stringify(candidate),diagnostics,
+    baseSha:"f".repeat(40),runUrl:"https://github.com/S-Pillow/ai-in-perspective/actions/runs/123"});
+  assert.match(report.body,/Candidate publication gate/);
+  assert.match(report.body,/1 new IDs/);
+  assert.doesNotMatch(report.body,/Private editorial candidate not yet published|private-candidate|https:\/\/news\.mit\.edu/);
+  assert.equal(report.counts.after,1);
 });
 
 test("daily review rejects per-publisher overflow and automatic editorial fields",()=>{

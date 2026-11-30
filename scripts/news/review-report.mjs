@@ -9,7 +9,6 @@ import { NEWS_STORIES } from "../../src/data/newsEditorial.mjs";
 import { getVisibleFeedArticles } from "../../src/data/newsPresentation.mjs";
 
 const fingerprint = value => createHash("sha256").update(value).digest("hex");
-const safeJson = value => JSON.stringify(value,null,2).replace(/[\x60@<>\u2028\u2029]/g, c=>"\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
 const articleKeys=["id","sourceId","publisher","sourceType","title","url","publishedAt","updatedAt","firstSeenAt","lens","evidenceStatus","editorialNote"].sort().join("|");
 const states=new Set(["changed","unchanged","retain_previous"]);
 const assert=(condition,message)=>{if(!condition)throw new Error(message);};
@@ -62,9 +61,9 @@ export function buildReviewReport({previousText,candidateText,diagnostics,baseSh
     "| Source | Result | Received | Retained |","| --- | --- | ---: | ---: |",
     ...sources.map(s=>"| "+s.sourceId+" | "+s.state+" | "+s.entries+" | "+s.retained+" |"),""];
   if(diagnostics.state==="changed"){
-    const fence=String.fromCharCode(96).repeat(3);
-    lines.push("### Proposed snapshot (metadata only)","","Publication requires the exact main base and validated candidate fingerprint.","",
-      fence+"json",safeJson(candidate),fence);
+    lines.push("### Candidate publication gate","",
+      "A validated change is available for exact-main-base publication. The unapproved article titles, URLs and complete candidate snapshot are deliberately not posted to this public issue.",
+      "The isolated workflow carries candidate bytes to the publishing job for fingerprint, base-SHA and changed-file checks.");
   }else lines.push("Published snapshot retained byte-for-byte. No candidate needs publication from this run.");
   const body=lines.join("\n")+"\n";
   assert(Buffer.byteLength(body,"utf8")<=60000,"review_comment_size_limit");
@@ -77,5 +76,5 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   appendFileSync(process.env.GITHUB_OUTPUT,"state="+result.state+"\nsha256="+result.sha256+"\nrender_digest="+result.renderDigest+"\nbase_sha="+baseSha+"\n");
   appendFileSync(process.env.GITHUB_OUTPUT,"candidate="+Buffer.from(readFileSync(candidate,"utf8")).toString("base64")+"\n");
   console.log(JSON.stringify({state:result.state,counts:result.counts,sources:result.sources,sha256:result.sha256,renderDigest:result.renderDigest}));
-  appendFileSync(process.env.GITHUB_STEP_SUMMARY,result.body.split("### Proposed snapshot")[0]);
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY,result.body);
 }
