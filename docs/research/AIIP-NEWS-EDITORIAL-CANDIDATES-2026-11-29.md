@@ -1,4 +1,4 @@
-# AIIP-NEWS-EDITORIAL-01 — Proposed five featured stories (NOT PUBLISHED)
+# AIIP-NEWS-EDITORIAL-01 — Owner-approved five featured stories (PREVIEW CANDIDATE)
 
 Research cut-off: **November 29, 2026**. Research is an editorial recommendation, not approval to replace the five currently displayed stories. These are independently inspected original-source links, not articles selected automatically from a newsfeed. No publisher content, images, abstracts, or article body is republished here; editorial notes below are original summaries.
 
@@ -20,14 +20,13 @@ Keep **one story for each of the existing five lenses**, with a useful mix of in
 - Proposed tool story (The Verge Nov 23) supersedes the Nov 13 Wallet announcement if a focus on the agent workflow is preferred. **Editorial alternative:** Keep Wallet for a broader nontechnical readership.
 - Replace arXiv agent-safety preprint (Nov 7) with the more accessible but still qualified Georgia State experimental research (Nov 19).
 - Replace MIT multi-substance simulation (Nov 9) with the multilingual brain research (Nov 23).
-- Replace Anthropic September misuse report with the independent judicial-case investigation (Nov 26).
+- Replace Anthropic September misuse report with the independent judicial-case investigation (## Owner decision (November 29, 2026)
 
-## Owner decision required
+The owner **approved all five proposed articles**, including replacing ChatGPT Wallet with the newer Claude Ship story, and separately approved the pipeline repair. The five-story selection is no longer pending. New publishers Nature Medicine, Georgia State University News and The Guardian are approved **for manual editorial source validation only**, not automated RSS ingestion.
 
-1. Choose **accept all five, accept some, or retain current stories**. Newness is not an automatic selection criterion.
-2. Approve adding **Nature Medicine, Georgia State University, and The Guardian** to the manually curated publisher/hostname allowlist (`src/data/newsEditorial.mjs`). These are **not** additions to the six automated RSS feeds. Maintain original titles, publisher/source types, dates and attributed context.
-3. If approved, update `NEWS_REVIEW_DATE` to the actual editorial review date, replace the manually curated `NEWS_STORIES` array in a **separate feature PR**, preview the full News page at desktop and mobile, test filter labels/readability/external links and get explicit acceptance before production.
-4. No background auto-rotation of curated cards and no change to the Education page is proposed.
+Implementation is isolated to `src/data/newsEditorial.mjs` and tests, with a separate preview and release verification. Approval does not waive source validation, preview checks, or a deploy rollback if verification fails.
+
+roposed.
 
 ## Source quality and verification boundaries
 
