@@ -969,9 +969,9 @@ test("AIIP-EDU-04 four practical topics are sourced, placed in the intended leve
 
 test("AIIP-NEWS-03 curated stories are source-validated, dated, and labeled as editorial preview", async () => {
   const { NEWS_REVIEW_DATE, NEWS_LENSES, NEWS_SOURCES, NEWS_STORIES, validateEditorialPreview }=await import("../src/data/newsEditorial.mjs");
-  assert.equal(NEWS_REVIEW_DATE,"2026-11-16");
+  assert.equal(NEWS_REVIEW_DATE,"2026-11-29");
   assert.equal(NEWS_LENSES.length,5);
-  assert.equal(NEWS_SOURCES.length,8);
+  assert.equal(NEWS_SOURCES.length,11);
   assert.equal(NEWS_STORIES.length,5);
   assert.equal(NEWS_STORIES.filter(x=>x.featured).length,1);
   assert.equal(validateEditorialPreview(),true);
@@ -983,14 +983,24 @@ test("AIIP-NEWS-03 curated stories are source-validated, dated, and labeled as e
     assert.ok(story.publishedAt<=NEWS_REVIEW_DATE);
     assert.ok(story.evidenceStatus);
   }
-  assert.ok(NEWS_STORIES.find(x=>x.publisher==="Anthropic").evidenceStatus.includes("not independent verification"));
-  assert.ok(NEWS_STORIES.find(x=>x.publisher==="arXiv").evidenceStatus.includes("not peer reviewed"));
+  assert.ok(NEWS_STORIES.find(x=>x.publisher==="Nature Medicine").evidenceStatus.includes("Peer-reviewed"));
+  assert.ok(NEWS_STORIES.find(x=>x.publisher==="The Verge").evidenceStatus.includes("provider-attributed"));
+  assert.ok(NEWS_STORIES.find(x=>x.publisher==="Georgia State University News").evidenceStatus.includes("University-reported"));
+  assert.ok(NEWS_STORIES.find(x=>x.publisher==="The Guardian").evidenceStatus.includes("published court judgments"));
+  assert.deepEqual(NEWS_STORIES.map(x=>x.id),[
+    "nature-medicine-2026-open-scientist","verge-2026-claude-ship","gsu-2026-agent-guardrails",
+    "mit-2026-common-neural-code","guardian-2026-ai-court-cases"]);
+  assert.ok(!NEWS_STORIES.some(x=>/Wallet|anthropic-2026-misuse-report|tail-agent-safety/.test(x.title+" "+x.id)));
 });
 
 test("AIIP-NEWS-03 editorial validator fails closed on unsafe sources, dates, duplicate IDs and unreviewed categories", async () => {
   const { NEWS_STORIES,validateEditorialPreview }=await import("../src/data/newsEditorial.mjs");
   const withFirst=edit=>[{...NEWS_STORIES[0],...edit},...NEWS_STORIES.slice(1)];
   assert.throws(()=>validateEditorialPreview(withFirst({url:"javascript:alert(1)"})),/unsafe_article_url/);
+  assert.throws(()=>validateEditorialPreview(withFirst({url:"https://www.nature.com.evil.example/articles/fake"})),/unsafe_article_url/);
+  assert.throws(()=>validateEditorialPreview(withFirst({url:"https://www.theguardian.com.evil.example/story"})),/unsafe_article_url/);
+  assert.throws(()=>validateEditorialPreview(withFirst({url:"https://news.gsu.edu.evil.example/story"})),/unsafe_article_url/);
+  assert.throws(()=>validateEditorialPreview(withFirst({publisher:"Unreviewed News"})),/publisher_not_reviewed/);
   assert.throws(()=>validateEditorialPreview(withFirst({url:"https://news.mit.edu.evil.example/2026/x"})),/unsafe_article_url/);
   assert.throws(()=>validateEditorialPreview(withFirst({url:"http://news.mit.edu/2026/x"})),/unsafe_article_url/);
   assert.throws(()=>validateEditorialPreview(withFirst({publishedAt:"2026-12-20"})),/invalid_article_date/);
