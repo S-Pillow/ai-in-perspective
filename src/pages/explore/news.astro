@@ -58,7 +58,7 @@ const formatDate = (date) => new Intl.DateTimeFormat("en-US", { month: "short", 
 
       <div class="nr-story-grid" data-news-grid>
         <article class="nr-lead" data-news-item data-news-lens={lead.lens}>
-          <div class="nr-lead__art" aria-hidden="true"><span class="nr-lead__ring nr-lead__ring--one"></span><span class="nr-lead__ring nr-lead__ring--two"></span><span class="nr-lead__cross">+</span><span class="nr-lead__art-label">IN FOCUS / 01</span></div>
+          <p class="nr-lead__kicker">In focus</p>
           <div class="nr-lead__body">
             <div class="nr-story__top"><span class="nr-story__tag">{lead.lens}</span><span class="nr-story__type">{lead.sourceType}</span></div>
             <p class="nr-story__source">{lead.publisher} <span aria-hidden="true">·</span> <time datetime={lead.publishedAt}>{formatDate(lead.publishedAt)}</time></p>
@@ -69,9 +69,8 @@ const formatDate = (date) => new Intl.DateTimeFormat("en-US", { month: "short", 
           </div>
         </article>
         <div class="nr-stack">
-          {otherStories.map((story, index) =>
+          {otherStories.map((story) =>
             <article class="nr-item" data-news-item data-news-lens={story.lens}>
-              <div class="nr-item__number" aria-hidden="true">0{index + 2}</div>
               <div class="nr-item__content">
                 <div class="nr-story__top"><span class="nr-story__tag">{story.lens}</span><span class="nr-story__type">{story.sourceType}</span></div>
                 <p class="nr-story__source">{story.publisher} <span aria-hidden="true">·</span> <time datetime={story.publishedAt}>{formatDate(story.publishedAt)}</time></p>
