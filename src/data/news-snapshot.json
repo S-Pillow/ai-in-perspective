@@ -1,37 +1,37 @@
 {
   "schemaVersion": "news-snapshot-v1",
-  "publishedAt": "2026-12-05T19:22:11.412Z",
+  "publishedAt": "2026-12-06T19:22:22.230Z",
   "featuredArticleId": null,
   "sourceStatuses": [
     {
       "sourceId": "mit_news_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-05T19:22:11.412Z"
+      "lastSuccessfulAt": "2026-12-06T19:22:22.230Z"
     },
     {
       "sourceId": "arxiv_cs_ai",
       "state": "empty",
-      "lastSuccessfulAt": "2026-12-05T19:22:11.412Z"
+      "lastSuccessfulAt": "2026-12-06T19:22:22.230Z"
     },
     {
       "sourceId": "verge_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-05T19:22:11.412Z"
+      "lastSuccessfulAt": "2026-12-06T19:22:22.230Z"
     },
     {
       "sourceId": "openai_news",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-05T19:22:11.412Z"
+      "lastSuccessfulAt": "2026-12-06T19:22:22.230Z"
     },
     {
       "sourceId": "google_deepmind_blog",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-05T19:22:11.412Z"
+      "lastSuccessfulAt": "2026-12-06T19:22:22.230Z"
     },
     {
       "sourceId": "techcrunch_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-05T19:22:11.412Z"
+      "lastSuccessfulAt": "2026-12-06T19:22:22.230Z"
     },
     {
       "sourceId": "mit_technology_review_ai",
@@ -45,6 +45,76 @@
     }
   ],
   "articles": [
+    {
+      "id": "news_458a1860f020a8323c1f613f",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’",
+      "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
+      "publishedAt": "2026-12-06T16:32:36.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-06T19:22:22.230Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_8ad529b0d38ce845f448c28f",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "YouTube is demonetizing AI music",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+      "publishedAt": "2026-12-06T16:21:15.000Z",
+      "updatedAt": "2026-12-06T16:21:15.000Z",
+      "firstSeenAt": "2026-12-06T19:22:22.230Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_ef6c7f5221b4b49d6f08e2e2",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
+      "publishedAt": "2026-12-05T22:46:47.000Z",
+      "updatedAt": "2026-12-05T22:49:05.000Z",
+      "firstSeenAt": "2026-12-06T19:22:22.230Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_6f26032dfaf2aa67cfd646f1",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+      "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+      "publishedAt": "2026-12-05T20:22:40.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-06T19:22:22.230Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_5e8a29b29df320d2ccafcf66",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+      "publishedAt": "2026-12-05T19:49:32.000Z",
+      "updatedAt": "2026-12-05T19:52:40.000Z",
+      "firstSeenAt": "2026-12-06T19:22:22.230Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
     {
       "id": "news_1493cedaf2bc2061472bb3ea",
       "sourceId": "techcrunch_ai",
@@ -123,34 +193,6 @@
       "title": "OpenAI&#8217;s annualized revenue reportedly hovers at $50B",
       "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
       "publishedAt": "2026-12-05T00:14:47.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-05T19:22:11.412Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_8c4ef892422a385ffd74ee65",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
-      "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
-      "publishedAt": "2026-12-04T22:07:35.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-05T19:22:11.412Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_2d397d2f047c424626c803fc",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
-      "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
-      "publishedAt": "2026-12-04T21:02:42.000Z",
       "updatedAt": null,
       "firstSeenAt": "2026-12-05T19:22:11.412Z",
       "lens": null,
@@ -326,34 +368,6 @@
       "editorialNote": null
     },
     {
-      "id": "news_ede45cb4207920b7a131caad",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "Silicon Valley, is this your king?",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress",
-      "publishedAt": "2026-12-03T23:15:00.000Z",
-      "updatedAt": "2026-12-04T19:15:02.000Z",
-      "firstSeenAt": "2026-12-04T19:46:51.729Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_912d0bcbb5bf670957ab316b",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "Rumors of the encryption AI apocalypse keep coming",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors",
-      "publishedAt": "2026-12-03T22:59:14.000Z",
-      "updatedAt": "2026-12-04T22:09:09.000Z",
-      "firstSeenAt": "2026-12-04T19:46:51.729Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
       "id": "news_8e3f1e456dbb6e154e085e8d",
       "sourceId": "mit_news_ai",
       "publisher": "MIT News",
@@ -376,20 +390,6 @@
       "url": "https://news.mit.edu/2026/seeing-future-with-enterprise-ai-kalyan-veeramachaneni-1203",
       "publishedAt": "2026-12-03T21:35:00.000Z",
       "updatedAt": null,
-      "firstSeenAt": "2026-12-04T19:46:51.729Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_9c2f592e24ceb9b3e48cacc3",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "OpenAI slapped with a human rights complaint over its climate pollution",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
-      "publishedAt": "2026-12-03T20:22:46.000Z",
-      "updatedAt": "2026-12-04T17:44:43.000Z",
       "firstSeenAt": "2026-12-04T19:46:51.729Z",
       "lens": null,
       "evidenceStatus": "unreviewed",
