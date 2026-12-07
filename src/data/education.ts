@@ -89,7 +89,28 @@ export const educationLevels = [
   }
 ];
 
-export const educationResources = [
+export type EducationResourceImage = {
+  src: string;
+  delivery: "local" | "remote";
+  scope: "course" | "provider";
+  width: number;
+  height: number;
+  sourceUrl: string;
+  permission: {
+    basis: "provider-license" | "creative-commons" | "authorized-catalog" | "provider-remote-permission" | "written-permission";
+    delivery: "local" | "remote";
+    reference: string;
+  };
+  verifiedAt: string;
+  credit?: { text: string; url?: string };
+};
+export type EducationResource = {
+  id: string; provider: string; domain: string; name: string; level: string;
+  format: string; access: string; theme: string; monogram: string;
+  description: string; url: string; audience: string; image?: EducationResourceImage;
+};
+
+export const educationResources: EducationResource[] = [
   {id:"google-skills", provider:"GOOGLE", domain:"ai.google", name:"Learn AI Skills", level:"beginner", format:"Courses and lessons", access:"Includes no-charge options", theme:"mint", monogram:"G", description:"A practical starting point for understanding generative AI and using it in daily work.", url:"https://ai.google/learn-ai-skills/", audience:"Use AI"},
   {id:"coursera-guide", provider:"COURSERA", domain:"coursera.org", name:"How to Learn AI", level:"beginner", format:"Reading guide", access:"Public guide", theme:"peach", monogram:"C", description:"A clear roadmap for building the fundamentals and deciding which AI skills you want.", url:"https://www.coursera.org/articles/how-to-learn-artificial-intelligence/", audience:"Find your path"},
   {id:"google-mlcc", provider:"GOOGLE DEVELOPERS", domain:"developers.google.com", name:"Machine Learning Crash Course", level:"intermediate", format:"Lessons and exercises", access:"Learning site", theme:"violet", monogram:"ML", description:"Learn the building blocks of models, datasets, neural networks, and evaluation.", url:"https://developers.google.com/machine-learning/crash-course", audience:"Understand AI"},

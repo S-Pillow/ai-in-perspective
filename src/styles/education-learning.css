@@ -230,3 +230,14 @@
   .ed-switch{display:flex;width:min(100%,360px);box-sizing:border-box;}
   .ed-switch__item{flex:1 1 0;min-width:0;min-height:48px;justify-content:center;text-align:center;padding:12px 16px;font-size:14px;}
 }
+
+/* AIIP-EDU-IMAGE-01: existing 162px resource preview, opt-in images only. */
+.ed-resource__preview > .ed-resource__image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding-block:20px;background:#151c32;opacity:0;z-index:2;pointer-events:none;}
+.ed-resource__preview[data-ed-image-ready="true"] > .ed-resource__image{opacity:1;}
+.ed-resource__preview[data-ed-image-ready="true"]::after{display:none;}
+.ed-resource__preview[data-ed-image-ready="true"] > .ed-resource__orb,.ed-resource__preview[data-ed-image-ready="true"] > .ed-resource__monogram{visibility:hidden;}
+.ed-resource__preview[data-ed-image-ready="true"] > .ed-resource__provider,.ed-resource__preview[data-ed-image-ready="true"] > .ed-resource__site{position:absolute;z-index:3;left:8px;background:#151c32;color:#f1f5fa;padding:2px 4px;border-radius:2px;line-height:12px;max-width:calc(100% - 16px);overflow-wrap:anywhere;}
+.ed-resource__preview[data-ed-image-ready="true"] > .ed-resource__provider{top:2px;}
+.ed-resource__preview[data-ed-image-ready="true"] > .ed-resource__site{bottom:2px;margin:0;}
+.ed-resource__credit{font-size:11px!important;color:#c7d3e2!important;overflow-wrap:anywhere;margin:0 0 12px!important;}
+.ed-resource__credit a{color:inherit;text-decoration:underline;}

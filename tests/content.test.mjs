@@ -1394,3 +1394,28 @@ test("Environment community impact is evidence-backed, substantive, progressivel
   for (const source of ["eta.lbl.gov", "www.iea.org", "jlarc.virginia.gov", "www.energy.gov", "www.everycrsreport.com", "news.gatech.edu", "handbook.ashrae.org"]) assert.ok(chapter.includes(source));
   assert.doesNotMatch(chapter, /5 million gallons|1000 mw|2\.5gw|under 100k sqft/i);
 });
+
+// AIIP-EDU-IMAGE-01: imported by the existing check:content command.
+import "./education-images.test.mjs";
+test("AIIP-EDU-IMAGE-01 resource image presentation preserves catalog and static fallback", async () => {
+  const { existsSync } = await import("node:fs");
+  const { resolveEducationImage } = await import("../src/data/educationImages.mjs");
+  const { educationResources } = await import("../src/data/education.ts"); // CI uses Node 22.
+  const page=read("src/pages/explore/education-news.astro");
+  const css=read("src/styles/education-learning.css");
+  assert.equal(educationResources.length,10);
+  assert.match(page,/resolveEducationImage\(resource\.image\)/);
+  assert.match(page,/data-ed-image-src=\{image\?\.src\}/);
+  assert.match(page,/initializeEducationImages\(document\.querySelector/);
+  assert.match(page,/ed-resource__monogram/);
+  assert.match(page,/ed-resource__credit/);
+  assert.match(css,/\.ed-resource__preview\{[^}]*height:162px/);
+  assert.match(css,/\.ed-resource__preview > \.ed-resource__image\{[^}]*object-fit:contain[^}]*opacity:0/);
+  for(const r of educationResources){
+    if(r.image===undefined) continue;
+    const resolved=resolveEducationImage(r.image);
+    assert.ok(resolved, 'Invalid curated image metadata: '+r.id);
+    if(r.image.delivery==="local") assert.ok(existsSync("public"+resolved.src),'Missing curated asset: '+r.id);
+    assert.doesNotMatch(resolved.src,/fixture|preview-test|example-approved|example\.test/i,"test assets must never enter the published catalog");
+  }
+});
