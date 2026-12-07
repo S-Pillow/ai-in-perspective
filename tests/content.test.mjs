@@ -1422,15 +1422,16 @@ test("AIIP-EDU-IMAGE-01 resource image presentation preserves catalog and static
   }
 });
 
-test("AIIP-EDU-IMAGE-01 genuine course image and removal of preview fixtures", async () => {
+test("AIIP-EDU-IMAGE-01 image mechanism retained and rejected preview imagery removed", async () => {
   const { existsSync }=await import("node:fs");
   const { educationResources }=await import("../src/data/education.ts");
-  const { resolveEducationImage }=await import("../src/data/educationImages.mjs");
-  const image=educationResources.find(r=>r.id==="google-mlcc").image;
-  assert.equal(resolveEducationImage(image).src,"https://developers.google.com/static/machine-learning/crash-course/neural-networks/images/nonlinear_simple_feature_cross.png");
-  assert.equal(image.credit.url,"https://developers.google.com/machine-learning/crash-course/neural-networks");
-  assert.equal(image.credit.licenseUrl,"https://creativecommons.org/licenses/by/4.0/");
-  assert.equal(educationResources.filter(r=>r.image).length,1);
+  const mlcc=educationResources.find(r=>r.id==="google-mlcc");
+  assert.equal(mlcc.image,undefined);
+  assert.equal(mlcc.video.id,"SAUeGtyLsrk");
+  assert.equal(mlcc.video.channel,"Google for Developers");
+  assert.equal(mlcc.video.title,"Machine Learning Crash Course: Intro & What's New");
+  assert.equal(mlcc.video.sourceUrl,"https://www.youtube.com/watch?v=SAUeGtyLsrk");
+  assert.equal(educationResources.filter(r=>r.image).length,0);
   assert.ok(!existsSync("public/images/education/preview-test-pattern.png"));
   assert.ok(!existsSync("src/data/educationImagePreview.mjs"));
   assert.doesNotMatch(read("src/pages/explore/education-news.astro"),/resolveEducationPreviewImage|TEST ONLY/);
@@ -1442,7 +1443,7 @@ test("AIIP-EDU-VIDEO-01 official player preserves all resource destinations and 
   const css=read("src/styles/education-learning.css");
   const videos=educationResources.filter(r=>r.video);
   assert.equal(educationResources.length,10);
-  assert.deepEqual(videos.map(r=>[r.id,r.video.id,r.video.relation]),[["google-skills","bknUn7yMwNI","companion"],["coursera-guide","U_oRlpZBzpQ","companion"],["tina","mn0agTT8lG8","companion"],["amd","wHNg8kpZXjw","companion"],["nvidia","32htk498xFs","companion"],["karpathy","kCc8FmEb1nY","resource"],["mit","YlzwaT3Gge8","companion"]]);
+  assert.deepEqual(videos.map(r=>[r.id,r.video.id,r.video.relation]),[["google-skills","bknUn7yMwNI","companion"],["coursera-guide","U_oRlpZBzpQ","companion"],["google-mlcc","SAUeGtyLsrk","companion"],["tina","mn0agTT8lG8","companion"],["amd","wHNg8kpZXjw","companion"],["nvidia","32htk498xFs","companion"],["karpathy","kCc8FmEb1nY","resource"],["mit","YlzwaT3Gge8","companion"]]);
   for(const r of videos) {
     assert.equal(r.video.provider,"youtube");
     assert.match(r.video.id,/^[A-Za-z0-9_-]{11}$/);
@@ -1472,5 +1473,5 @@ test("AIIP-EDU-VIDEO-01 official player preserves all resource destinations and 
   assert.match(css,/\.ed-resource__video\{[^}]*min-height:200px[^}]*aspect-ratio:16\/9/);
   assert.match(css,/\.ed-resource__video iframe\{[^}]*width:100%[^}]*min-height:200px/);
   assert.match(css,/\.ed-resource__preview\{[^}]*height:162px/);
-  assert.equal(educationResources.filter(r=>r.image).length,1);
+  assert.equal(educationResources.filter(r=>r.image).length,0);
 });
