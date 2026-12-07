@@ -94,6 +94,10 @@ Other useful commands:
 
 A successful test run or build does not establish visual, responsive, assistive-technology, or external-link acceptance by itself.
 
+## Education media maintenance
+
+Adding a course, learning resource, official video, or authorized image? Follow the [Education resource media runbook](docs/EDUCATION-MEDIA-RUNBOOK.md) for the proven catalog workflow, source/rights checks, examples, and preview acceptance checklist.
+
 ## Contributing and releasing
 
 1. Work on a bounded feature branch. Keep changes to published copy/navigation separate from any future automated News publishing work.
