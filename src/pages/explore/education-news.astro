@@ -4,7 +4,6 @@ import SiteHeader from "../../components/SiteHeader.astro";
 import { educationLevels, educationResources, educationBuildTools } from "../../data/education";
 import "../../styles/education-learning.css";
 import { resolveEducationImage } from "../../data/educationImages.mjs";
-import { resolveEducationPreviewImage } from "../../data/educationImagePreview.mjs";
 const lanes = [
   {label:"I want to use AI", description:"Start with conversations, useful prompts, and habits that keep you in control.", level:"everyday-skills", icon:"↗", accent:"peach"},
   {label:"I want to understand it", description:"Follow how models learn, recognize patterns, and produce answers.", level:"patterns-and-models", icon:"◎", accent:"violet"},
@@ -189,7 +188,7 @@ const lanes = [
       </div>
       <div class="ed-resource-grid">
         {educationResources.map((resource) => {
-          const image = resolveEducationImage(resource.image) ?? resolveEducationPreviewImage(resource.id, process.env);
+          const image = resolveEducationImage(resource.image);
           return (
           <article class:list={["ed-resource","ed-resource--"+resource.theme]} data-ed-resource={resource.level}>
             <div class="ed-resource__preview" aria-hidden="true" data-ed-image-src={image?.src} data-ed-image-width={image?.width} data-ed-image-height={image?.height}>
@@ -203,7 +202,7 @@ const lanes = [
               <p class="ed-resource__meta">{resource.format} <span>·</span> {resource.level.toUpperCase()}</p>
               <h3>{resource.name}</h3>
               <p>{resource.description}</p>
-              {image?.credit && <p class="ed-resource__credit">{image.credit.url ? <a href={image.credit.url} target="_blank" rel="noopener noreferrer">{image.credit.text}</a> : image.credit.text}</p>}
+              {image?.credit && <p class="ed-resource__credit">{image.credit.url ? <a href={image.credit.url} target="_blank" rel="noopener noreferrer">{image.credit.text}</a> : image.credit.text}{image.credit.licenseUrl && <> · <a href={image.credit.licenseUrl} target="_blank" rel="noopener noreferrer">Image license</a></>}</p>}
               <div class="ed-resource__foot"><span>{resource.access}</span><a href={resource.url} target="_blank" rel="noopener noreferrer" aria-label={"Open "+resource.name+" at "+resource.provider+" in a new tab"}>Visit resource <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>

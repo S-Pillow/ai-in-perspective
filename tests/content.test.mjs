@@ -1419,3 +1419,17 @@ test("AIIP-EDU-IMAGE-01 resource image presentation preserves catalog and static
     assert.doesNotMatch(resolved.src,/fixture|preview-test|example-approved|example\.test/i,"test assets must never enter the published catalog");
   }
 });
+
+test("AIIP-EDU-IMAGE-01 genuine course image and removal of preview fixtures", async () => {
+  const { existsSync }=await import("node:fs");
+  const { educationResources }=await import("../src/data/education.ts");
+  const { resolveEducationImage }=await import("../src/data/educationImages.mjs");
+  const image=educationResources.find(r=>r.id==="google-mlcc").image;
+  assert.equal(resolveEducationImage(image).src,"https://developers.google.com/static/machine-learning/crash-course/neural-networks/images/nonlinear_simple_feature_cross.png");
+  assert.equal(image.credit.url,"https://developers.google.com/machine-learning/crash-course/neural-networks");
+  assert.equal(image.credit.licenseUrl,"https://creativecommons.org/licenses/by/4.0/");
+  assert.equal(educationResources.filter(r=>r.image).length,1);
+  assert.ok(!existsSync("public/images/education/preview-test-pattern.png"));
+  assert.ok(!existsSync("src/data/educationImagePreview.mjs"));
+  assert.doesNotMatch(read("src/pages/explore/education-news.astro"),/resolveEducationPreviewImage|TEST ONLY/);
+});

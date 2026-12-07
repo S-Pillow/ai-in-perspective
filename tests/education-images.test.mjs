@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { resolveEducationImage } from "../src/data/educationImages.mjs";
 import { initializeEducationImages } from "../src/scripts/education-images.js";
-import { resolveEducationPreviewImage } from "../src/data/educationImagePreview.mjs";
 
 // Synthetic records: not a provider or a real course image approval.
 const approved = {
@@ -38,11 +37,8 @@ test("education images: empty catalog does not create requests", () => {
   initializeEducationImages({querySelectorAll(selector){assert.equal(selector,"[data-ed-image-src]");queried++;return [];}});
   assert.equal(queried,1);
 });
-test("education images: preview cases fail closed outside the exact review branch", () => {
-  const env={VERCEL_ENV:"preview",VERCEL_GIT_COMMIT_REF:"feature/edu-image-presentation-preview",VERCEL_URL:"review.vercel.app"};
-  assert.equal(resolveEducationPreviewImage("google-skills",env).src,"/images/education/preview-test-pattern.png");
-  assert.equal(resolveEducationPreviewImage("coursera-guide",env).src,"https://review.vercel.app/images/education/preview-test-pattern.png");
-  assert.equal(resolveEducationPreviewImage("google-mlcc",env).src,"/images/education/preview-test-missing.png");
-  assert.equal(resolveEducationPreviewImage("karpathy",env),null);
-  for(const e of [{},{...env,VERCEL_ENV:"production"},{...env,VERCEL_GIT_COMMIT_REF:"main"},{...env,VERCEL_URL:"evil.example"}]) assert.equal(resolveEducationPreviewImage("google-skills",e),null);
+test("education images: license attribution link must be HTTPS", () => {
+  const credit={text:"Source",url:"https://example.test/lesson",licenseUrl:"https://creativecommons.org/licenses/by/4.0/"};
+  assert.deepEqual(resolveEducationImage({...approved,credit}).credit,credit);
+  assert.equal(resolveEducationImage({...approved,credit:{...credit,licenseUrl:"javascript:alert(1)"}}),null);
 });

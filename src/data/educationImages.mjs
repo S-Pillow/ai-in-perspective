@@ -28,6 +28,6 @@ export function resolveEducationImage(image) {
     // An explicitly reviewed, exact remote asset URL only. No metadata lookup.
     if (!httpsUrl(src) || src !== sourceUrl) return null;
   }
-  if (credit !== undefined && (!credit || !nonempty(credit.text) || (credit.url !== undefined && !httpsUrl(credit.url)))) return null;
+  if (credit !== undefined && (!credit || !nonempty(credit.text) || (credit.url !== undefined && !httpsUrl(credit.url)) || (credit.licenseUrl !== undefined && !httpsUrl(credit.licenseUrl)))) return null;
   return { src, width, height, credit };
 }
