@@ -108,6 +108,7 @@ export type EducationResource = {
   id: string; provider: string; domain: string; name: string; level: string;
   format: string; access: string; theme: string; monogram: string;
   description: string; url: string; audience: string; image?: EducationResourceImage;
+  video?: { provider: "youtube"; id: string };
 };
 
 export const educationResources: EducationResource[] = [
@@ -119,7 +120,7 @@ export const educationResources: EducationResource[] = [
   {id:"multiverse", provider:"THE MULTIVERSE SCHOOL", domain:"themultiverse.school", name:"AI learning paths", level:"intermediate", format:"Live courses and paths", access:"Check current offerings", theme:"gold", monogram:"MS", description:"Programs that include AI building, automation, creative work, and digital independence.", url:"https://themultiverse.school/", audience:"Build with AI"},
   {id:"amd", provider:"AMD", domain:"developer.amd.com", name:"AMD AI Academy", level:"intermediate", format:"Developer learning paths", access:"Program signup", theme:"peach", monogram:"AMD", description:"Explore AI foundations, open models, and hands-on model development and deployment.", url:"https://developer.amd.com/amd-ai-academy/", audience:"Understand AI"},
   {id:"nvidia", provider:"NVIDIA", domain:"nvidia.com", name:"Self-paced AI training", level:"advanced", format:"Technical courses", access:"Free and paid courses", theme:"mint", monogram:"NV", description:"Courses covering deep learning, generative AI, GPU computing, and infrastructure.", url:"https://www.nvidia.com/en-eu/training/self-paced-courses/", audience:"Build with AI"},
-  {id:"karpathy", provider:"ANDREJ KARPATHY", domain:"youtube.com", name:"Let's build GPT", level:"advanced", format:"Coding walkthrough", access:"YouTube", theme:"violet", monogram:"GPT", description:"Follow a transformer language model being built in code from the ground up.", url:"https://www.youtube.com/watch?v=kCc8FmEb1nY", audience:"Understand AI"},
+  {id:"karpathy", provider:"ANDREJ KARPATHY", domain:"youtube.com", name:"Let's build GPT", level:"advanced", format:"Coding walkthrough", access:"YouTube", theme:"violet", monogram:"GPT", description:"Follow a transformer language model being built in code from the ground up.", url:"https://www.youtube.com/watch?v=kCc8FmEb1nY", audience:"Understand AI", video:{provider:"youtube",id:"kCc8FmEb1nY"}},
   {id:"mit", provider:"MIT / GETSMARTER", domain:"mit-online.getsmarter.com", name:"AI for Business Strategy", level:"intermediate", format:"Online short course", access:"Check program fees", theme:"rose", monogram:"MIT", description:"A structured program exploring AI applications, business decisions, and technology limits.", url:"https://info.mit-online.getsmarter.com/presentations/lp/mit-artificial-intelligence-online-short-course/", audience:"Lead with AI"}
 ];
 

@@ -652,7 +652,9 @@ test("AIIP-EDU-02 Education is the sixth entrance, with a real beginning-to-adva
   assert.match(news, /href="\/explore\/education-news"/);
   assert.ok(!page.includes("\u2014")&&!data.includes("\u2014")&&!news.includes("\u2014"),"no em dashes in the new copy");
   assert.ok(!page.includes("A conceptual illustration"));
-  assert.doesNotMatch(page, /<iframe|rss-parser|\/api\/news/);
+  assert.doesNotMatch(page, /rss-parser|\/api\/news/);
+  assert.equal((page.match(/<iframe\b/g)||[]).length,1,"only the explicit education video embed is permitted");
+  assert.match(page,/https:\/\/www\.youtube-nocookie\.com\/embed\//);
 });
 
 test("AIIP-EDU-02 keyboard-friendly level and resource controls isolate one selected level", async () => {
@@ -1432,4 +1434,24 @@ test("AIIP-EDU-IMAGE-01 genuine course image and removal of preview fixtures", a
   assert.ok(!existsSync("public/images/education/preview-test-pattern.png"));
   assert.ok(!existsSync("src/data/educationImagePreview.mjs"));
   assert.doesNotMatch(read("src/pages/explore/education-news.astro"),/resolveEducationPreviewImage|TEST ONLY/);
+});
+
+test("AIIP-EDU-VIDEO-01 official player preserves the existing resource destination and image path", async () => {
+  const { educationResources } = await import("../src/data/education.ts");
+  const page=read("src/pages/explore/education-news.astro");
+  const css=read("src/styles/education-learning.css");
+  const videos=educationResources.filter(r=>r.video);
+  assert.equal(educationResources.length,10);
+  assert.equal(videos.length,1);
+  assert.equal(videos[0].id,"karpathy");
+  assert.deepEqual(videos[0].video,{provider:"youtube",id:"kCc8FmEb1nY"});
+  assert.equal(videos[0].url,"https://www.youtube.com/watch?v=kCc8FmEb1nY");
+  assert.match(page,/resource\.url === "https:\/\/www\.youtube\.com\/watch\?v=" \+ resource\.video\.id/);
+  assert.match(page,/<iframe[^>]*youtube-nocookie\.com\/embed\/[^>]*autoplay=0&controls=1[^>]*loading="lazy"[^>]*referrerpolicy="strict-origin-when-cross-origin"[^>]*allowfullscreen/);
+  assert.match(page,/If the player is unavailable, use Visit resource below/);
+  assert.match(page,/href=\{resource\.url\}/);
+  assert.match(css,/\.ed-resource__video\{[^}]*min-height:200px[^}]*aspect-ratio:16\/9/);
+  assert.match(css,/\.ed-resource__video iframe\{[^}]*width:100%[^}]*min-height:200px/);
+  assert.match(css,/\.ed-resource__preview\{[^}]*height:162px/);
+  assert.equal(educationResources.filter(r=>r.image).length,1);
 });
