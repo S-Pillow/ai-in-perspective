@@ -652,7 +652,9 @@ test("AIIP-EDU-02 Education is the sixth entrance, with a real beginning-to-adva
   assert.match(news, /href="\/explore\/education-news"/);
   assert.ok(!page.includes("\u2014")&&!data.includes("\u2014")&&!news.includes("\u2014"),"no em dashes in the new copy");
   assert.ok(!page.includes("A conceptual illustration"));
-  assert.doesNotMatch(page, /<iframe|rss-parser|\/api\/news/);
+  assert.doesNotMatch(page, /rss-parser|\/api\/news/);
+  assert.equal((page.match(/<iframe\b/g)||[]).length,1,"only the explicit education video embed is permitted");
+  assert.match(page,/https:\/\/www\.youtube-nocookie\.com\/embed\//);
 });
 
 test("AIIP-EDU-02 keyboard-friendly level and resource controls isolate one selected level", async () => {
@@ -1393,4 +1395,83 @@ test("Environment community impact is evidence-backed, substantive, progressivel
   assert.match(css, /prefers-reduced-motion:reduce/);
   for (const source of ["eta.lbl.gov", "www.iea.org", "jlarc.virginia.gov", "www.energy.gov", "www.everycrsreport.com", "news.gatech.edu", "handbook.ashrae.org"]) assert.ok(chapter.includes(source));
   assert.doesNotMatch(chapter, /5 million gallons|1000 mw|2\.5gw|under 100k sqft/i);
+});
+
+// AIIP-EDU-IMAGE-01: imported by the existing check:content command.
+import "./education-images.test.mjs";
+test("AIIP-EDU-IMAGE-01 resource image presentation preserves catalog and static fallback", async () => {
+  const { existsSync } = await import("node:fs");
+  const { resolveEducationImage } = await import("../src/data/educationImages.mjs");
+  const { educationResources } = await import("../src/data/education.ts"); // CI uses Node 22.
+  const page=read("src/pages/explore/education-news.astro");
+  const css=read("src/styles/education-learning.css");
+  assert.equal(educationResources.length,10);
+  assert.match(page,/resolveEducationImage\(resource\.image\)/);
+  assert.match(page,/data-ed-image-src=\{image\?\.src\}/);
+  assert.match(page,/initializeEducationImages\(document\.querySelector/);
+  assert.match(page,/ed-resource__monogram/);
+  assert.match(page,/ed-resource__credit/);
+  assert.match(css,/\.ed-resource__preview\{[^}]*height:162px/);
+  assert.match(css,/\.ed-resource__preview > \.ed-resource__image\{[^}]*object-fit:contain[^}]*opacity:0/);
+  for(const r of educationResources){
+    if(r.image===undefined) continue;
+    const resolved=resolveEducationImage(r.image);
+    assert.ok(resolved, 'Invalid curated image metadata: '+r.id);
+    if(r.image.delivery==="local") assert.ok(existsSync("public"+resolved.src),'Missing curated asset: '+r.id);
+    assert.doesNotMatch(resolved.src,/fixture|preview-test|example-approved|example\.test/i,"test assets must never enter the published catalog");
+  }
+});
+
+test("AIIP-EDU-IMAGE-01 image mechanism retained and rejected preview imagery removed", async () => {
+  const { existsSync }=await import("node:fs");
+  const { educationResources }=await import("../src/data/education.ts");
+  const mlcc=educationResources.find(r=>r.id==="google-mlcc");
+  assert.equal(mlcc.image,undefined);
+  assert.equal(mlcc.video.id,"SAUeGtyLsrk");
+  assert.equal(mlcc.video.channel,"Google for Developers");
+  assert.equal(mlcc.video.title,"Machine Learning Crash Course: Intro & What's New");
+  assert.equal(mlcc.video.sourceUrl,"https://www.youtube.com/watch?v=SAUeGtyLsrk");
+  assert.equal(educationResources.filter(r=>r.image).length,0);
+  assert.ok(!existsSync("public/images/education/preview-test-pattern.png"));
+  assert.ok(!existsSync("src/data/educationImagePreview.mjs"));
+  assert.doesNotMatch(read("src/pages/explore/education-news.astro"),/resolveEducationPreviewImage|TEST ONLY/);
+});
+
+test("AIIP-EDU-VIDEO-01 official player preserves all resource destinations and the image path", async () => {
+  const { educationResources } = await import("../src/data/education.ts");
+  const page=read("src/pages/explore/education-news.astro");
+  const css=read("src/styles/education-learning.css");
+  const videos=educationResources.filter(r=>r.video);
+  assert.equal(educationResources.length,10);
+  assert.deepEqual(videos.map(r=>[r.id,r.video.id,r.video.relation]),[["google-skills","bknUn7yMwNI","companion"],["coursera-guide","U_oRlpZBzpQ","companion"],["google-mlcc","SAUeGtyLsrk","companion"],["tina","mn0agTT8lG8","companion"],["amd","wHNg8kpZXjw","companion"],["nvidia","32htk498xFs","companion"],["karpathy","kCc8FmEb1nY","resource"],["mit","YlzwaT3Gge8","companion"]]);
+  for(const r of videos) {
+    assert.equal(r.video.provider,"youtube");
+    assert.match(r.video.id,/^[A-Za-z0-9_-]{11}$/);
+    assert.ok(r.video.title && r.video.channel);
+    assert.match(r.video.sourceUrl,/^https:\/\//);
+    if(r.video.relation==="resource") assert.equal(r.url,"https://www.youtube.com/watch?v="+r.video.id);
+  }
+  assert.deepEqual(educationResources.map(r=>r.url),[
+    "https://ai.google/learn-ai-skills/",
+    "https://www.coursera.org/articles/how-to-learn-artificial-intelligence/",
+    "https://developers.google.com/machine-learning/crash-course",
+    "https://www.youtube.com/@TinaHuang1",
+    "https://www.lonelyoctopus.com/",
+    "https://themultiverse.school/",
+    "https://developer.amd.com/amd-ai-academy/",
+    "https://www.nvidia.com/en-eu/training/self-paced-courses/",
+    "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "https://info.mit-online.getsmarter.com/presentations/lp/mit-artificial-intelligence-online-short-course/"
+  ]);
+  assert.match(page,/candidate\.relation === "companion"/);
+  assert.match(page,/candidate\.relation === "resource" && resource\.url === videoUrl/);
+  assert.match(page,/<iframe[^>]*youtube-nocookie\.com\/embed\/[^>]*autoplay=0&controls=1[^>]*loading="lazy"[^>]*referrerpolicy="strict-origin-when-cross-origin"[^>]*allowfullscreen/);
+  assert.match(page,/Companion video/);
+  assert.match(page,/href=\{videoUrl\}/);
+  assert.match(page,/Watch on YouTube/);
+  assert.match(page,/href=\{resource\.url\}/);
+  assert.match(css,/\.ed-resource__video\{[^}]*min-height:200px[^}]*aspect-ratio:16\/9/);
+  assert.match(css,/\.ed-resource__video iframe\{[^}]*width:100%[^}]*min-height:200px/);
+  assert.match(css,/\.ed-resource__preview\{[^}]*height:162px/);
+  assert.equal(educationResources.filter(r=>r.image).length,0);
 });

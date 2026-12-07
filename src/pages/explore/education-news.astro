@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import { educationLevels, educationResources, educationBuildTools } from "../../data/education";
 import "../../styles/education-learning.css";
+import { resolveEducationImage } from "../../data/educationImages.mjs";
 const lanes = [
   {label:"I want to use AI", description:"Start with conversations, useful prompts, and habits that keep you in control.", level:"everyday-skills", icon:"↗", accent:"peach"},
   {label:"I want to understand it", description:"Follow how models learn, recognize patterns, and produce answers.", level:"patterns-and-models", icon:"◎", accent:"violet"},
@@ -186,23 +187,38 @@ const lanes = [
         <button type="button" data-ed-filter="advanced" aria-pressed="false">Advanced</button>
       </div>
       <div class="ed-resource-grid">
-        {educationResources.map((resource) => (
+        {educationResources.map((resource) => {
+          const image = resolveEducationImage(resource.image);
+          const candidate = resource.video;
+          const videoUrl = candidate ? "https://www.youtube.com/watch?v=" + candidate.id : undefined;
+          // The reviewed companion video is intentionally distinct from the provider destination.
+          const video = candidate?.provider === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(candidate.id) && candidate.title && candidate.channel && (candidate.relation === "companion" || (candidate.relation === "resource" && resource.url === videoUrl)) ? candidate : undefined;
+          return (
           <article class:list={["ed-resource","ed-resource--"+resource.theme]} data-ed-resource={resource.level}>
-            <div class="ed-resource__preview" aria-hidden="true">
+            {video ? (
+              <div class="ed-resource__video">
+                <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=0&controls=1`} title={video.title + " by " + video.channel} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+              </div>
+            ) : (
+            <div class="ed-resource__preview" aria-hidden="true" data-ed-image-src={image?.src} data-ed-image-width={image?.width} data-ed-image-height={image?.height}>
               <span class="ed-resource__provider">{resource.provider}</span>
               <span class="ed-resource__orb ed-resource__orb--one"></span>
               <span class="ed-resource__orb ed-resource__orb--two"></span>
               <span class="ed-resource__monogram">{resource.monogram}</span>
               <span class="ed-resource__site">{resource.domain}</span>
             </div>
+            )}
             <div class="ed-resource__content">
               <p class="ed-resource__meta">{resource.format} <span>·</span> {resource.level.toUpperCase()}</p>
               <h3>{resource.name}</h3>
               <p>{resource.description}</p>
+              {video && <p class="ed-resource__credit">{video.relation === "companion" ? "Companion video" : "Resource video"}: <a href={videoUrl} target="_blank" rel="noopener noreferrer">{video.title}</a> · {video.channel}. YouTube privacy-enhanced player. <a href={videoUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube</a> if unavailable here.</p>}
+              {image?.credit && <p class="ed-resource__credit">{image.credit.url ? <a href={image.credit.url} target="_blank" rel="noopener noreferrer">{image.credit.text}</a> : image.credit.text}{image.credit.licenseUrl && <> · <a href={image.credit.licenseUrl} target="_blank" rel="noopener noreferrer">Image license</a></>}</p>}
               <div class="ed-resource__foot"><span>{resource.access}</span><a href={resource.url} target="_blank" rel="noopener noreferrer" aria-label={"Open "+resource.name+" at "+resource.provider+" in a new tab"}>Visit resource <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
       <p class="ed-resources__note">Each card links directly to its provider. Courses, programs, and enrollment details can change, so check the provider before signing up. More lessons and resources can be added as we review them.</p>
     </section>
@@ -228,5 +244,9 @@ const lanes = [
     </section>
     <footer class="ed-footer"><span>AI IN PERSPECTIVE / EDUCATION</span><a href="/methodology">How we use evidence ↗</a><a href="/discover/">← All perspectives</a></footer>
   </main>
-  <script>import "../../scripts/education.js";</script>
+  <script>
+    import "../../scripts/education.js";
+    import { initializeEducationImages } from "../../scripts/education-images.js";
+    initializeEducationImages(document.querySelector("[data-ed-root]"));
+  </script>
 </BaseLayout>
