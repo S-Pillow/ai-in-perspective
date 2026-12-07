@@ -969,9 +969,9 @@ test("AIIP-EDU-04 four practical topics are sourced, placed in the intended leve
 
 test("AIIP-NEWS-03 curated stories are source-validated, dated, and labeled as editorial preview", async () => {
   const { NEWS_REVIEW_DATE, NEWS_LENSES, NEWS_SOURCES, NEWS_STORIES, validateEditorialPreview }=await import("../src/data/newsEditorial.mjs");
-  assert.equal(NEWS_REVIEW_DATE,"2026-11-29");
+  assert.equal(NEWS_REVIEW_DATE,"2026-12-06");
   assert.equal(NEWS_LENSES.length,5);
-  assert.equal(NEWS_SOURCES.length,11);
+  assert.equal(NEWS_SOURCES.length,12);
   assert.equal(NEWS_STORIES.length,5);
   assert.equal(NEWS_STORIES.filter(x=>x.featured).length,1);
   assert.equal(validateEditorialPreview(),true);
@@ -983,13 +983,14 @@ test("AIIP-NEWS-03 curated stories are source-validated, dated, and labeled as e
     assert.ok(story.publishedAt<=NEWS_REVIEW_DATE);
     assert.ok(story.evidenceStatus);
   }
-  assert.ok(NEWS_STORIES.find(x=>x.publisher==="Nature Medicine").evidenceStatus.includes("Peer-reviewed"));
-  assert.ok(NEWS_STORIES.find(x=>x.publisher==="The Verge").evidenceStatus.includes("provider-attributed"));
-  assert.ok(NEWS_STORIES.find(x=>x.publisher==="Georgia State University News").evidenceStatus.includes("University-reported"));
-  assert.ok(NEWS_STORIES.find(x=>x.publisher==="The Guardian").evidenceStatus.includes("published court judgments"));
-  assert.deepEqual(NEWS_STORIES.map(x=>x.id),[
-    "nature-medicine-2026-open-scientist","verge-2026-claude-ship","gsu-2026-agent-guardrails",
-    "mit-2026-common-neural-code","guardian-2026-ai-court-cases"]);
+  assert.ok(NEWS_STORIES.find(x=>x.id==="mit-2026-pregnancy-complications").context.includes("not yet ready for clinical deployment"));
+  assert.ok(NEWS_STORIES.find(x=>x.publisher==="Reuters").evidenceStatus.includes("provider-attributed"));
+  assert.ok(NEWS_STORIES.find(x=>x.publisher==="Anthropic").context.includes("Both companies say"));
+  assert.ok(NEWS_STORIES.find(x=>x.id==="mit-2026-workspace-robot-memory").context.includes("controlled robotic tasks"));
+  assert.ok(NEWS_STORIES.find(x=>x.publisher==="The Verge").evidenceStatus.includes("company incident disclosure"));
+  assert.deepEqual(NEWS_STORIES.map(x=>x.id),["mit-2026-pregnancy-complications","reuters-2026-amazon-ergo","anthropic-2026-joint-cryptography","mit-2026-workspace-robot-memory","verge-2026-doordash-ai-breach"]);
+  assert.equal(NEWS_STORIES.find(x=>x.featured).id,"mit-2026-pregnancy-complications");
+  assert.ok(NEWS_SOURCES.some(x=>x.name==="Reuters"&&x.url==="https://www.reuters.com/technology/"));
   assert.ok(!NEWS_STORIES.some(x=>/Wallet|anthropic-2026-misuse-report|tail-agent-safety/.test(x.title+" "+x.id)));
 });
 
@@ -998,6 +999,7 @@ test("AIIP-NEWS-03 editorial validator fails closed on unsafe sources, dates, du
   const withFirst=edit=>[{...NEWS_STORIES[0],...edit},...NEWS_STORIES.slice(1)];
   assert.throws(()=>validateEditorialPreview(withFirst({url:"javascript:alert(1)"})),/unsafe_article_url/);
   assert.throws(()=>validateEditorialPreview(withFirst({url:"https://www.nature.com.evil.example/articles/fake"})),/unsafe_article_url/);
+  assert.throws(()=>validateEditorialPreview(withFirst({publisher:"Reuters",url:"https://www.reuters.com.evil.example/story"})),/unsafe_article_url/);
   assert.throws(()=>validateEditorialPreview(withFirst({url:"https://www.theguardian.com.evil.example/story"})),/unsafe_article_url/);
   assert.throws(()=>validateEditorialPreview(withFirst({url:"https://news.gsu.edu.evil.example/story"})),/unsafe_article_url/);
   assert.throws(()=>validateEditorialPreview(withFirst({publisher:"Unreviewed News"})),/publisher_not_reviewed/);
