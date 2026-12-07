@@ -1436,19 +1436,38 @@ test("AIIP-EDU-IMAGE-01 genuine course image and removal of preview fixtures", a
   assert.doesNotMatch(read("src/pages/explore/education-news.astro"),/resolveEducationPreviewImage|TEST ONLY/);
 });
 
-test("AIIP-EDU-VIDEO-01 official player preserves the existing resource destination and image path", async () => {
+test("AIIP-EDU-VIDEO-01 official player preserves all resource destinations and the image path", async () => {
   const { educationResources } = await import("../src/data/education.ts");
   const page=read("src/pages/explore/education-news.astro");
   const css=read("src/styles/education-learning.css");
   const videos=educationResources.filter(r=>r.video);
   assert.equal(educationResources.length,10);
-  assert.equal(videos.length,1);
-  assert.equal(videos[0].id,"karpathy");
-  assert.deepEqual(videos[0].video,{provider:"youtube",id:"kCc8FmEb1nY"});
-  assert.equal(videos[0].url,"https://www.youtube.com/watch?v=kCc8FmEb1nY");
-  assert.match(page,/resource\.url === "https:\/\/www\.youtube\.com\/watch\?v=" \+ resource\.video\.id/);
+  assert.deepEqual(videos.map(r=>[r.id,r.video.id,r.video.relation]),[["google-skills","bknUn7yMwNI","companion"],["coursera-guide","U_oRlpZBzpQ","companion"],["tina","mn0agTT8lG8","companion"],["amd","wHNg8kpZXjw","companion"],["nvidia","32htk498xFs","companion"],["karpathy","kCc8FmEb1nY","resource"],["mit","YlzwaT3Gge8","companion"]]);
+  for(const r of videos) {
+    assert.equal(r.video.provider,"youtube");
+    assert.match(r.video.id,/^[A-Za-z0-9_-]{11}$/);
+    assert.ok(r.video.title && r.video.channel);
+    assert.match(r.video.sourceUrl,/^https:\/\//);
+    if(r.video.relation==="resource") assert.equal(r.url,"https://www.youtube.com/watch?v="+r.video.id);
+  }
+  assert.deepEqual(educationResources.map(r=>r.url),[
+    "https://ai.google/learn-ai-skills/",
+    "https://www.coursera.org/articles/how-to-learn-artificial-intelligence/",
+    "https://developers.google.com/machine-learning/crash-course",
+    "https://www.youtube.com/@TinaHuang1",
+    "https://www.lonelyoctopus.com/",
+    "https://themultiverse.school/",
+    "https://developer.amd.com/amd-ai-academy/",
+    "https://www.nvidia.com/en-eu/training/self-paced-courses/",
+    "https://www.youtube.com/watch?v=kCc8FmEb1nY",
+    "https://info.mit-online.getsmarter.com/presentations/lp/mit-artificial-intelligence-online-short-course/"
+  ]);
+  assert.match(page,/candidate\.relation === "companion"/);
+  assert.match(page,/candidate\.relation === "resource" && resource\.url === videoUrl/);
   assert.match(page,/<iframe[^>]*youtube-nocookie\.com\/embed\/[^>]*autoplay=0&controls=1[^>]*loading="lazy"[^>]*referrerpolicy="strict-origin-when-cross-origin"[^>]*allowfullscreen/);
-  assert.match(page,/If the player is unavailable, use Visit resource below/);
+  assert.match(page,/Companion video/);
+  assert.match(page,/href=\{videoUrl\}/);
+  assert.match(page,/Watch on YouTube/);
   assert.match(page,/href=\{resource\.url\}/);
   assert.match(css,/\.ed-resource__video\{[^}]*min-height:200px[^}]*aspect-ratio:16\/9/);
   assert.match(css,/\.ed-resource__video iframe\{[^}]*width:100%[^}]*min-height:200px/);

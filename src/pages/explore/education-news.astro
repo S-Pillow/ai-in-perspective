@@ -189,12 +189,15 @@ const lanes = [
       <div class="ed-resource-grid">
         {educationResources.map((resource) => {
           const image = resolveEducationImage(resource.image);
-          const video = resource.video?.provider === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(resource.video.id) && resource.url === "https://www.youtube.com/watch?v=" + resource.video.id ? resource.video : undefined;
+          const candidate = resource.video;
+          const videoUrl = candidate ? "https://www.youtube.com/watch?v=" + candidate.id : undefined;
+          // The reviewed companion video is intentionally distinct from the provider destination.
+          const video = candidate?.provider === "youtube" && /^[A-Za-z0-9_-]{11}$/.test(candidate.id) && candidate.title && candidate.channel && (candidate.relation === "companion" || (candidate.relation === "resource" && resource.url === videoUrl)) ? candidate : undefined;
           return (
           <article class:list={["ed-resource","ed-resource--"+resource.theme]} data-ed-resource={resource.level}>
             {video ? (
               <div class="ed-resource__video">
-                <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=0&controls=1`} title={resource.name + " by " + resource.provider} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                <iframe src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=0&controls=1`} title={video.title + " by " + video.channel} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
               </div>
             ) : (
             <div class="ed-resource__preview" aria-hidden="true" data-ed-image-src={image?.src} data-ed-image-width={image?.width} data-ed-image-height={image?.height}>
@@ -209,7 +212,7 @@ const lanes = [
               <p class="ed-resource__meta">{resource.format} <span>·</span> {resource.level.toUpperCase()}</p>
               <h3>{resource.name}</h3>
               <p>{resource.description}</p>
-              {video && <p class="ed-resource__credit">Embedded by YouTube in privacy-enhanced mode. If the player is unavailable, use Visit resource below.</p>}
+              {video && <p class="ed-resource__credit">{video.relation === "companion" ? "Companion video" : "Resource video"}: <a href={videoUrl} target="_blank" rel="noopener noreferrer">{video.title}</a> · {video.channel}. YouTube privacy-enhanced player. <a href={videoUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube</a> if unavailable here.</p>}
               {image?.credit && <p class="ed-resource__credit">{image.credit.url ? <a href={image.credit.url} target="_blank" rel="noopener noreferrer">{image.credit.text}</a> : image.credit.text}{image.credit.licenseUrl && <> · <a href={image.credit.licenseUrl} target="_blank" rel="noopener noreferrer">Image license</a></>}</p>}
               <div class="ed-resource__foot"><span>{resource.access}</span><a href={resource.url} target="_blank" rel="noopener noreferrer" aria-label={"Open "+resource.name+" at "+resource.provider+" in a new tab"}>Visit resource <span aria-hidden="true">↗</span></a></div>
             </div>
