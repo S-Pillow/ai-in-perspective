@@ -1,37 +1,37 @@
 {
   "schemaVersion": "news-snapshot-v1",
-  "publishedAt": "2026-12-12T04:19:10.698Z",
+  "publishedAt": "2026-12-13T03:00:20.574Z",
   "featuredArticleId": null,
   "sourceStatuses": [
     {
       "sourceId": "mit_news_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-12T04:19:10.698Z"
+      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
     },
     {
       "sourceId": "arxiv_cs_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-12T04:19:10.698Z"
+      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
     },
     {
       "sourceId": "verge_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-12T04:19:10.698Z"
+      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
     },
     {
       "sourceId": "openai_news",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-12T04:19:10.698Z"
+      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
     },
     {
       "sourceId": "google_deepmind_blog",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-12T04:19:10.698Z"
+      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
     },
     {
       "sourceId": "techcrunch_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-12T04:19:10.698Z"
+      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
     },
     {
       "sourceId": "mit_technology_review_ai",
@@ -45,6 +45,188 @@
     }
   ],
   "articles": [
+    {
+      "id": "news_50a00073ac0ffc09fd181422",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "Google may have paused its work with data labeling startup Mercor",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+      "publishedAt": "2026-12-12T20:50:56.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-13T03:00:20.574Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_ceebeaefeff0cfcd01394d12",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "Researchers derailed AI cyberattacks with video games",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+      "publishedAt": "2026-12-12T19:13:02.000Z",
+      "updatedAt": "2026-12-12T19:13:34.000Z",
+      "firstSeenAt": "2026-12-13T03:00:20.574Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_63e0c58f24fbba2f7640a768",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+      "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
+      "publishedAt": "2026-12-12T18:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-13T03:00:20.574Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_535234344e13c653534976fe",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "publishedAt": "2026-12-12T17:27:55.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-13T03:00:20.574Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_75c8c5b6e588e1a55e2dda3d",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "OpenAI’s new water and power numbers are missing the big picture",
+      "url": "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures",
+      "publishedAt": "2026-12-12T17:24:57.000Z",
+      "updatedAt": "2026-12-12T17:24:57.000Z",
+      "firstSeenAt": "2026-12-13T03:00:20.574Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_101009442f1260c58979220e",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "AI fan films have none of their low-budget predecessors’ human charm",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+      "publishedAt": "2026-12-12T12:00:00.000Z",
+      "updatedAt": "2026-12-11T22:14:33.000Z",
+      "firstSeenAt": "2026-12-13T03:00:20.574Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_0059333a58ec0186de2ce8fc",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Orbit-Averaged Gradients for Neuro-Symbolic Learning under Reward Symmetry",
+      "url": "https://arxiv.org/abs/2612.16741",
+      "publishedAt": "2026-12-12T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-12T04:19:10.698Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_0073ea7474671fb5b05fcf04",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Understanding Business Values and Challenges to Design an Innovative Agentic AI Solution in FinTech Data Governance",
+      "url": "https://arxiv.org/abs/2612.16198",
+      "publishedAt": "2026-12-12T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-12T04:19:10.698Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_00d4cc41bbf5403dec31cd0d",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Finding and Reading the Right Evidence: Choquet Fusion and Question-Gated Evidence Spotlighting for Domain-Specific Question Answering",
+      "url": "https://arxiv.org/abs/2612.17191",
+      "publishedAt": "2026-12-12T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-12T04:19:10.698Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_018a820c051069d2e1cdcfac",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Kinematic Modeling of Bio-Inspired Hybrid Gough-Stewart Manipulator via Deep-Learning Methods",
+      "url": "https://arxiv.org/abs/2612.16574",
+      "publishedAt": "2026-12-12T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-12T04:19:10.698Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_01b8d6618afc161ea3babd55",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+      "url": "https://arxiv.org/abs/2612.17319",
+      "publishedAt": "2026-12-12T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-12T04:19:10.698Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_0242d9343ecf0ea0bc81b73f",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Asymmetric Temporal Modulation Distillation for Streaming Multi-Frame Infrared Small Target Detection",
+      "url": "https://arxiv.org/abs/2612.10663",
+      "publishedAt": "2026-12-12T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-12T04:19:10.698Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_030b60cee5507f96d85a0294",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "State-Grouped Task Memory and Repeated Reads in LLM Agents for Batch Verification",
+      "url": "https://arxiv.org/abs/2612.16239",
+      "publishedAt": "2026-12-12T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-12T04:19:10.698Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
     {
       "id": "news_76ef8f8c2b24ba5362cc09fc",
       "sourceId": "techcrunch_ai",
@@ -130,34 +312,6 @@
       "editorialNote": null
     },
     {
-      "id": "news_33362a032576243ccc0b0ad6",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "Sex, drugs, and security clearances: The trouble with nationalizing AI",
-      "url": "https://techcrunch.com/2026/12/11/sex-drugs-and-security-clearances-the-trouble-with-nationalizing-ai/",
-      "publishedAt": "2026-12-11T16:05:06.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_732482a5a0470474f4e0e396",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "Jensen Huang had another bad day in Congress",
-      "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
-      "publishedAt": "2026-12-11T15:59:27.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
       "id": "news_c0f9becf5a2656735e2737d2",
       "sourceId": "verge_ai",
       "publisher": "The Verge",
@@ -200,146 +354,6 @@
       "editorialNote": null
     },
     {
-      "id": "news_c5a34f53eb7e28691c41946b",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "Elizabeth Warren is sharpening her knives for the AI industry",
-      "url": "https://www.theverge.com/policy/1054194/elizabeth-warren-ai-jensen-huang",
-      "publishedAt": "2026-12-11T13:00:00.000Z",
-      "updatedAt": "2026-12-11T14:24:25.000Z",
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_0cd0e65d7f8ef1b214ef4d60",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "After outcry, Chamberlain decides it doesn’t own your data",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property",
-      "publishedAt": "2026-12-11T09:07:13.000Z",
-      "updatedAt": "2026-12-11T09:07:13.000Z",
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_7086372416e3f5df0c82d0c8",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "AI agent Instinct rolls out its own app ahead of WhatsApp removal",
-      "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/",
-      "publishedAt": "2026-12-11T07:41:20.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_0059333a58ec0186de2ce8fc",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Orbit-Averaged Gradients for Neuro-Symbolic Learning under Reward Symmetry",
-      "url": "https://arxiv.org/abs/2612.16741",
-      "publishedAt": "2026-12-11T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_0073ea7474671fb5b05fcf04",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Understanding Business Values and Challenges to Design an Innovative Agentic AI Solution in FinTech Data Governance",
-      "url": "https://arxiv.org/abs/2612.16198",
-      "publishedAt": "2026-12-11T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_00d4cc41bbf5403dec31cd0d",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Finding and Reading the Right Evidence: Choquet Fusion and Question-Gated Evidence Spotlighting for Domain-Specific Question Answering",
-      "url": "https://arxiv.org/abs/2612.17191",
-      "publishedAt": "2026-12-11T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_018a820c051069d2e1cdcfac",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Kinematic Modeling of Bio-Inspired Hybrid Gough-Stewart Manipulator via Deep-Learning Methods",
-      "url": "https://arxiv.org/abs/2612.16574",
-      "publishedAt": "2026-12-11T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_01b8d6618afc161ea3babd55",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
-      "url": "https://arxiv.org/abs/2612.17319",
-      "publishedAt": "2026-12-11T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_0242d9343ecf0ea0bc81b73f",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Asymmetric Temporal Modulation Distillation for Streaming Multi-Frame Infrared Small Target Detection",
-      "url": "https://arxiv.org/abs/2612.10663",
-      "publishedAt": "2026-12-11T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_030b60cee5507f96d85a0294",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "State-Grouped Task Memory and Repeated Reads in LLM Agents for Batch Verification",
-      "url": "https://arxiv.org/abs/2612.16239",
-      "publishedAt": "2026-12-11T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
       "id": "news_404ba9bdd09a709685b5d4ba",
       "sourceId": "openai_news",
       "publisher": "OpenAI",
@@ -351,20 +365,6 @@
       "firstSeenAt": "2026-12-12T04:19:10.698Z",
       "lens": null,
       "evidenceStatus": "attributed_primary_source",
-      "editorialNote": null
-    },
-    {
-      "id": "news_58060cf8dc52995110ec4384",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "The HomeView&#8217;s first big update lets you chat with AI assistants like ChatGPT and Claude",
-      "url": "https://www.theverge.com/tech/1054113/apple-homeview-software-version-27-3-update-ai-assistants",
-      "publishedAt": "2026-12-10T21:59:56.000Z",
-      "updatedAt": "2026-12-10T21:59:56.000Z",
-      "firstSeenAt": "2026-12-11T04:29:32.723Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
       "editorialNote": null
     },
     {
