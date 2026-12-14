@@ -1,37 +1,37 @@
 {
   "schemaVersion": "news-snapshot-v1",
-  "publishedAt": "2026-12-13T03:00:20.574Z",
+  "publishedAt": "2026-12-14T02:31:43.991Z",
   "featuredArticleId": null,
   "sourceStatuses": [
     {
       "sourceId": "mit_news_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
+      "lastSuccessfulAt": "2026-12-14T02:31:43.991Z"
     },
     {
       "sourceId": "arxiv_cs_ai",
-      "state": "ok",
-      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
+      "state": "empty",
+      "lastSuccessfulAt": "2026-12-14T02:31:43.991Z"
     },
     {
       "sourceId": "verge_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
+      "lastSuccessfulAt": "2026-12-14T02:31:43.991Z"
     },
     {
       "sourceId": "openai_news",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
+      "lastSuccessfulAt": "2026-12-14T02:31:43.991Z"
     },
     {
       "sourceId": "google_deepmind_blog",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
+      "lastSuccessfulAt": "2026-12-14T02:31:43.991Z"
     },
     {
       "sourceId": "techcrunch_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-13T03:00:20.574Z"
+      "lastSuccessfulAt": "2026-12-14T02:31:43.991Z"
     },
     {
       "sourceId": "mit_technology_review_ai",
@@ -45,6 +45,62 @@
     }
   ],
   "articles": [
+    {
+      "id": "news_d269e5f986a1c4e8d00dfcda",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "In 2027, Apple could launch smart glasses and so many iPhones",
+      "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/",
+      "publishedAt": "2026-12-13T21:51:05.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-14T02:31:43.991Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_a2596bfa385851f44c8b7a68",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "Claude users’ biggest request is AI safety",
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "publishedAt": "2026-12-13T19:33:17.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-14T02:31:43.991Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_1e80c6246aec70da2e27afbd",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "There&#8217;s more to the AI viking slop that&#8217;s circulating the internet",
+      "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet/",
+      "publishedAt": "2026-12-13T16:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-14T02:31:43.991Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_b63ad0619feca6e139acac3f",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "publishedAt": "2026-12-13T15:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-14T02:31:43.991Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
     {
       "id": "news_50a00073ac0ffc09fd181422",
       "sourceId": "techcrunch_ai",
@@ -81,20 +137,6 @@
       "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
       "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/",
       "publishedAt": "2026-12-12T18:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-13T03:00:20.574Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_535234344e13c653534976fe",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "OpenAI reportedly sees major revenue slowdown",
-      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
-      "publishedAt": "2026-12-12T17:27:55.000Z",
       "updatedAt": null,
       "firstSeenAt": "2026-12-13T03:00:20.574Z",
       "lens": null,
@@ -228,20 +270,6 @@
       "editorialNote": null
     },
     {
-      "id": "news_76ef8f8c2b24ba5362cc09fc",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "Zoox co-founder&#8217;s newest project is a shape-shifting delivery robot",
-      "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
-      "publishedAt": "2026-12-12T00:11:21.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
       "id": "news_24d5d6c6c764e97086cfeb40",
       "sourceId": "verge_ai",
       "publisher": "The Verge",
@@ -250,20 +278,6 @@
       "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
       "publishedAt": "2026-12-11T23:13:05.000Z",
       "updatedAt": "2026-12-11T23:13:05.000Z",
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_d2adf99b8b6a7b712e4b0bf6",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
-      "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
-      "publishedAt": "2026-12-11T20:57:05.000Z",
-      "updatedAt": null,
       "firstSeenAt": "2026-12-12T04:19:10.698Z",
       "lens": null,
       "evidenceStatus": "unreviewed",
@@ -292,20 +306,6 @@
       "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra",
       "publishedAt": "2026-12-11T19:00:00.000Z",
       "updatedAt": "2026-12-11T21:05:42.000Z",
-      "firstSeenAt": "2026-12-12T04:19:10.698Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_476074b9873aaa82546539d0",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
-      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/",
-      "publishedAt": "2026-12-11T16:10:27.000Z",
-      "updatedAt": null,
       "firstSeenAt": "2026-12-12T04:19:10.698Z",
       "lens": null,
       "evidenceStatus": "unreviewed",
