@@ -1,37 +1,37 @@
 {
   "schemaVersion": "news-snapshot-v1",
-  "publishedAt": "2026-12-24T17:49:10.696Z",
+  "publishedAt": "2026-12-25T17:50:07.954Z",
   "featuredArticleId": null,
   "sourceStatuses": [
     {
       "sourceId": "mit_news_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-24T17:49:10.696Z"
+      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
     },
     {
       "sourceId": "arxiv_cs_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-24T17:49:10.696Z"
+      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
     },
     {
       "sourceId": "verge_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-24T17:49:10.696Z"
+      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
     },
     {
       "sourceId": "openai_news",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-24T17:49:10.696Z"
+      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
     },
     {
       "sourceId": "google_deepmind_blog",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-24T17:49:10.696Z"
+      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
     },
     {
       "sourceId": "techcrunch_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-24T17:49:10.696Z"
+      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
     },
     {
       "sourceId": "mit_technology_review_ai",
@@ -45,6 +45,146 @@
     }
   ],
   "articles": [
+    {
+      "id": "news_d7fee29912f0294596abeb5a",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "Jensen Huang and the dark side of the founder myth",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+      "publishedAt": "2026-12-25T12:00:00.000Z",
+      "updatedAt": "2026-12-25T13:19:01.000Z",
+      "firstSeenAt": "2026-12-25T17:50:07.954Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_0017a8dd9b3f919d0de97254",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "The Impact of the MIT + NO CLAUDE License",
+      "url": "https://arxiv.org/abs/2612.40448",
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-25T17:50:07.954Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_01d3e197aa8399d6462b983c",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Structure-Aware Evolution for Controllable Scientific Hypothesis Generation",
+      "url": "https://arxiv.org/abs/2612.40631",
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-25T17:50:07.954Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_0211b1135d04a46fba112f33",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "TraceCraft: Synthesizing and Verifying Agent Trajectories in Executable Environments",
+      "url": "https://arxiv.org/abs/2612.40269",
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-25T17:50:07.954Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_02ca0c1d3366a7fb9cbc293b",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "EquiCert: Certifying Rank Reversals After Grading Revisions via Equality Archives",
+      "url": "https://arxiv.org/abs/2612.33486",
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-25T17:50:07.954Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_03bd3dfd13f1ba0d7c14f430",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Security of Mobile AI Agents: Threat Models, Attack Scenarios, and Defense-in-Depth",
+      "url": "https://arxiv.org/abs/2612.40648",
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-25T17:50:07.954Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_03d722fcd2404278c1ab7165",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "STEPS: Selective On-Policy Self-Distillation for Reasoning",
+      "url": "https://arxiv.org/abs/2605.10194",
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-25T17:50:07.954Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_0411f82a312a2556be725151",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Stabilizing Off-Policy Training for Long-Horizon LLM Agents via Turn-Level Importance Sampling and Clipping-Triggered Normalization",
+      "url": "https://arxiv.org/abs/2511.20718",
+      "publishedAt": "2026-12-25T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-25T17:50:07.954Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_9b17c80f010a2d123374cabc",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "In defense of OpenAI&#8217;s anti-capitalist poet AI agents",
+      "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+      "publishedAt": "2026-12-24T22:32:42.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-25T17:50:07.954Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_c2eea845d8e00e44f69793f7",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "publishedAt": "2026-12-24T18:00:00.000Z",
+      "updatedAt": "2026-12-24T16:13:17.000Z",
+      "firstSeenAt": "2026-12-25T17:50:07.954Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
     {
       "id": "news_fbf9f2facf9219af718ada0d",
       "sourceId": "mit_news_ai",
@@ -130,104 +270,6 @@
       "editorialNote": null
     },
     {
-      "id": "news_004ecd1b8ab6ff85608824d5",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "4D-FAR: Fast and Robust 4D Non-rigid Point Cloud Registration from Sparse Correspondences",
-      "url": "https://arxiv.org/abs/2612.38684",
-      "publishedAt": "2026-12-24T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-24T17:49:10.696Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_00c71e3e22e9f97c979fad1a",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Causal Hypergraph Memory for Self-Evolving Multimodal Multilingual Agentic RAG",
-      "url": "https://arxiv.org/abs/2612.39079",
-      "publishedAt": "2026-12-24T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-24T17:49:10.696Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_00d087407c51c71a1ded31fb",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "From Artificial Intelligence to Synthesized Intelligence: Toward Honest, Capable, and Deterministic Cognition",
-      "url": "https://arxiv.org/abs/2612.39655",
-      "publishedAt": "2026-12-24T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-24T17:49:10.696Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_012b85f42bd3306fb6091ee0",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "StateVLA: Persistent 3D State Learning for Geometry-Grounded Vision-Language-Action Models",
-      "url": "https://arxiv.org/abs/2612.34336",
-      "publishedAt": "2026-12-24T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-24T17:49:10.696Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_015521321b9b68ee6ded00f6",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "SecID: An LLM-Guided Framework for Threat-Aware Secondary Asset Identification with Quantitative RTL Analysis",
-      "url": "https://arxiv.org/abs/2611.33453",
-      "publishedAt": "2026-12-24T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-24T17:49:10.696Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_0157b1eebb5818e1656d1e0d",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "The Pursuit of Fairness in Artificial Intelligence Models: A Survey",
-      "url": "https://arxiv.org/abs/2403.17333",
-      "publishedAt": "2026-12-24T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-24T17:49:10.696Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_016255d84d444b4f7ad9ed7d",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "The Harness: One Agent Harness for Anything that Acts",
-      "url": "https://arxiv.org/abs/2612.39739",
-      "publishedAt": "2026-12-24T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-24T17:49:10.696Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
       "id": "news_77e2a03979e9f076f9820904",
       "sourceId": "techcrunch_ai",
       "publisher": "TechCrunch",
@@ -270,20 +312,6 @@
       "editorialNote": null
     },
     {
-      "id": "news_a4442a94718699488c7e0775",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
-      "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-      "publishedAt": "2026-12-23T16:43:29.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-23T17:56:55.048Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
       "id": "news_84d2a8407988a7a9c1aa1e8e",
       "sourceId": "verge_ai",
       "publisher": "The Verge",
@@ -320,34 +348,6 @@
       "url": "https://news.mit.edu/2026/samuel-madden-named-eecs-department-head-1223",
       "publishedAt": "2026-12-23T14:40:00.000Z",
       "updatedAt": null,
-      "firstSeenAt": "2026-12-23T17:56:55.048Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_186101c3c4491d62d55db566",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "Friend’s AI pendant is now $999 per month",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
-      "publishedAt": "2026-12-23T14:03:21.000Z",
-      "updatedAt": "2026-12-23T15:45:35.000Z",
-      "firstSeenAt": "2026-12-23T17:56:55.048Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_c4ed95dca7280a58937a4817",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "Meta is glasslighting me on smart glasses privacy",
-      "url": "https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses",
-      "publishedAt": "2026-12-23T12:30:00.000Z",
-      "updatedAt": "2026-12-22T22:06:34.000Z",
       "firstSeenAt": "2026-12-23T17:56:55.048Z",
       "lens": null,
       "evidenceStatus": "unreviewed",
