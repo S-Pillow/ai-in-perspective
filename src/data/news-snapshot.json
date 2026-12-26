@@ -1,37 +1,37 @@
 {
   "schemaVersion": "news-snapshot-v1",
-  "publishedAt": "2026-12-25T17:50:07.954Z",
+  "publishedAt": "2026-12-26T16:53:18.156Z",
   "featuredArticleId": null,
   "sourceStatuses": [
     {
       "sourceId": "mit_news_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
+      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
     },
     {
       "sourceId": "arxiv_cs_ai",
-      "state": "ok",
-      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
+      "state": "empty",
+      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
     },
     {
       "sourceId": "verge_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
+      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
     },
     {
       "sourceId": "openai_news",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
+      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
     },
     {
       "sourceId": "google_deepmind_blog",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
+      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
     },
     {
       "sourceId": "techcrunch_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-25T17:50:07.954Z"
+      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
     },
     {
       "sourceId": "mit_technology_review_ai",
@@ -46,6 +46,20 @@
   ],
   "articles": [
     {
+      "id": "news_498ace7e7129dc1e9430e431",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "2026 was the year AI pace-quitting became a thing",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "publishedAt": "2026-12-25T23:25:29.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-26T16:53:18.156Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
       "id": "news_d7fee29912f0294596abeb5a",
       "sourceId": "verge_ai",
       "publisher": "The Verge",
@@ -53,7 +67,7 @@
       "title": "Jensen Huang and the dark side of the founder myth",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
       "publishedAt": "2026-12-25T12:00:00.000Z",
-      "updatedAt": "2026-12-25T13:19:01.000Z",
+      "updatedAt": "2026-12-26T02:00:37.000Z",
       "firstSeenAt": "2026-12-25T17:50:07.954Z",
       "lens": null,
       "evidenceStatus": "unreviewed",
@@ -291,20 +305,6 @@
       "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
       "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "publishedAt": "2026-12-23T18:51:10.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-24T17:49:10.696Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_bc42760bad3dc4c458d39d6e",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
-      "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-      "publishedAt": "2026-12-23T18:12:10.000Z",
       "updatedAt": null,
       "firstSeenAt": "2026-12-24T17:49:10.696Z",
       "lens": null,
