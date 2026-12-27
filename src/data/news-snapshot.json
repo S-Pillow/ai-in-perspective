@@ -1,37 +1,37 @@
 {
   "schemaVersion": "news-snapshot-v1",
-  "publishedAt": "2026-12-26T16:53:18.156Z",
+  "publishedAt": "2026-12-27T17:25:47.825Z",
   "featuredArticleId": null,
   "sourceStatuses": [
     {
       "sourceId": "mit_news_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
+      "lastSuccessfulAt": "2026-12-27T17:25:47.825Z"
     },
     {
       "sourceId": "arxiv_cs_ai",
       "state": "empty",
-      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
+      "lastSuccessfulAt": "2026-12-27T17:25:47.825Z"
     },
     {
       "sourceId": "verge_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
+      "lastSuccessfulAt": "2026-12-27T17:25:47.825Z"
     },
     {
       "sourceId": "openai_news",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
+      "lastSuccessfulAt": "2026-12-27T17:25:47.825Z"
     },
     {
       "sourceId": "google_deepmind_blog",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
+      "lastSuccessfulAt": "2026-12-27T17:25:47.825Z"
     },
     {
       "sourceId": "techcrunch_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-26T16:53:18.156Z"
+      "lastSuccessfulAt": "2026-12-27T17:25:47.825Z"
     },
     {
       "sourceId": "mit_technology_review_ai",
@@ -45,6 +45,48 @@
     }
   ],
   "articles": [
+    {
+      "id": "news_b22cc97cfd8474a561ebc975",
+      "sourceId": "google_deepmind_blog",
+      "publisher": "Google DeepMind",
+      "sourceType": "company_announcement",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "publishedAt": "2026-12-27T14:50:31.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-27T17:25:47.825Z",
+      "lens": null,
+      "evidenceStatus": "attributed_primary_source",
+      "editorialNote": null
+    },
+    {
+      "id": "news_163700efa7b4d37e634eb96e",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "publishedAt": "2026-12-26T21:30:32.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-27T17:25:47.825Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_6fabc8c5650c1139e4cde69a",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "publishedAt": "2026-12-26T18:25:12.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-27T17:25:47.825Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
     {
       "id": "news_498ace7e7129dc1e9430e431",
       "sourceId": "techcrunch_ai",
@@ -278,34 +320,6 @@
       "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
       "publishedAt": "2026-12-24T10:50:37.000Z",
       "updatedAt": "2026-12-24T10:50:37.000Z",
-      "firstSeenAt": "2026-12-24T17:49:10.696Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_77e2a03979e9f076f9820904",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "Sam Altman proposes a new federal agency, says AI safety &#8216;requires the attention of the federal government&#8217;",
-      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
-      "publishedAt": "2026-12-23T22:19:38.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-24T17:49:10.696Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_f6f4ce149efcfa59ab203116",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
-      "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-      "publishedAt": "2026-12-23T18:51:10.000Z",
-      "updatedAt": null,
       "firstSeenAt": "2026-12-24T17:49:10.696Z",
       "lens": null,
       "evidenceStatus": "unreviewed",
@@ -571,20 +585,6 @@
       "title": "How Gemini 4 is helping scientists accelerate their research",
       "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
       "publishedAt": "2026-12-15T17:53:30.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-16T05:04:44.864Z",
-      "lens": null,
-      "evidenceStatus": "attributed_primary_source",
-      "editorialNote": null
-    },
-    {
-      "id": "news_aec3be54d62131e960e2f54e",
-      "sourceId": "google_deepmind_blog",
-      "publisher": "Google DeepMind",
-      "sourceType": "company_announcement",
-      "title": "Gemini Decision 2: A frontier decision model",
-      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-      "publishedAt": "2026-12-15T09:55:26.000Z",
       "updatedAt": null,
       "firstSeenAt": "2026-12-16T05:04:44.864Z",
       "lens": null,
