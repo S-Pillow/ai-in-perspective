@@ -971,9 +971,9 @@ test("AIIP-EDU-04 four practical topics are sourced, placed in the intended leve
 
 test("AIIP-NEWS-03 curated stories are source-validated, dated, and labeled as editorial preview", async () => {
   const { NEWS_REVIEW_DATE, NEWS_LENSES, NEWS_SOURCES, NEWS_STORIES, validateEditorialPreview }=await import("../src/data/newsEditorial.mjs");
-  assert.equal(NEWS_REVIEW_DATE,"2026-12-06");
+  assert.equal(NEWS_REVIEW_DATE,"2026-12-30");
   assert.equal(NEWS_LENSES.length,5);
-  assert.equal(NEWS_SOURCES.length,12);
+  assert.equal(NEWS_SOURCES.length,14);
   assert.equal(NEWS_STORIES.length,5);
   assert.equal(NEWS_STORIES.filter(x=>x.featured).length,1);
   assert.equal(validateEditorialPreview(),true);
@@ -985,13 +985,20 @@ test("AIIP-NEWS-03 curated stories are source-validated, dated, and labeled as e
     assert.ok(story.publishedAt<=NEWS_REVIEW_DATE);
     assert.ok(story.evidenceStatus);
   }
-  assert.ok(NEWS_STORIES.find(x=>x.id==="mit-2026-pregnancy-complications").context.includes("not yet ready for clinical deployment"));
-  assert.ok(NEWS_STORIES.find(x=>x.publisher==="Reuters").evidenceStatus.includes("provider-attributed"));
-  assert.ok(NEWS_STORIES.find(x=>x.publisher==="Anthropic").context.includes("Both companies say"));
-  assert.ok(NEWS_STORIES.find(x=>x.id==="mit-2026-workspace-robot-memory").context.includes("controlled robotic tasks"));
-  assert.ok(NEWS_STORIES.find(x=>x.publisher==="The Verge").evidenceStatus.includes("company incident disclosure"));
-  assert.deepEqual(NEWS_STORIES.map(x=>x.id),["mit-2026-pregnancy-complications","reuters-2026-amazon-ergo","anthropic-2026-joint-cryptography","mit-2026-workspace-robot-memory","verge-2026-doordash-ai-breach"]);
-  assert.equal(NEWS_STORIES.find(x=>x.featured).id,"mit-2026-pregnancy-complications");
+  assert.deepEqual(NEWS_STORIES.map(x=>x.id),["verge-claude-device-check","axios-claude-cancellations","verge-eim-restart","openai-gpt-live-video","drexel-clinical-notes"]);
+  const [lead, backlash, experiment, model, research] = NEWS_STORIES;
+  assert.equal(lead.featured,true);
+  assert.match(lead.context,/fewer than 10%.*did not read/);
+  assert.match(backlash.evidenceStatus,/no verified cancellation total/);
+  assert.match(experiment.context,/OpenAI says/);
+  assert.match(model.evidenceStatus,/described by OpenAI/);
+  assert.match(research.context,/100 visits/);
+  for (const story of NEWS_STORIES) {
+    assert.ok(NEWS_SOURCES.some(source=>source.name===story.publisher));
+    const spoof = new URL(story.url);
+    spoof.hostname += ".evil.example";
+    assert.throws(()=>validateEditorialPreview([{...story,url:spoof.href}]),/unsafe_article_url/);
+  }
   assert.ok(NEWS_SOURCES.some(x=>x.name==="Reuters"&&x.url==="https://www.reuters.com/technology/"));
   assert.ok(!NEWS_STORIES.some(x=>/Wallet|anthropic-2026-misuse-report|tail-agent-safety/.test(x.title+" "+x.id)));
 });
@@ -1007,7 +1014,7 @@ test("AIIP-NEWS-03 editorial validator fails closed on unsafe sources, dates, du
   assert.throws(()=>validateEditorialPreview(withFirst({publisher:"Unreviewed News"})),/publisher_not_reviewed/);
   assert.throws(()=>validateEditorialPreview(withFirst({url:"https://news.mit.edu.evil.example/2026/x"})),/unsafe_article_url/);
   assert.throws(()=>validateEditorialPreview(withFirst({url:"http://news.mit.edu/2026/x"})),/unsafe_article_url/);
-  assert.throws(()=>validateEditorialPreview(withFirst({publishedAt:"2026-12-20"})),/invalid_article_date/);
+  assert.throws(()=>validateEditorialPreview(withFirst({publishedAt:"2026-12-31"})),/invalid_article_date/);
   assert.throws(()=>validateEditorialPreview(withFirst({title:"<script>alert(1)</script>"})),/invalid_preview_text/);
   assert.throws(()=>validateEditorialPreview(withFirst({lens:"The AI apocalypse"})),/unknown_lens/);
   assert.throws(()=>validateEditorialPreview(withFirst({featured:false})),/exactly_one_editorial_example_lead/);

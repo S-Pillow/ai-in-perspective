@@ -1,5 +1,5 @@
 /** AIIP-NEWS-03 — curated editorial preview, not a live feed or an RSS collector. */
-export const NEWS_REVIEW_DATE = "2026-12-06";
+export const NEWS_REVIEW_DATE = "2026-12-30";
 export const NEWS_LENSES = Object.freeze([
   "AI Doing Good",
   "AI Gone Wrong",
@@ -8,6 +8,8 @@ export const NEWS_LENSES = Object.freeze([
   "Safety, Policy & Society",
 ]);
 export const NEWS_SOURCES = Object.freeze([
+  { name: "Axios", type: "Independent reporting", url: "https://www.axios.com/" },
+  { name: "Drexel University", type: "University research reporting", url: "https://drexel.edu/news/" },
   { name: "Nature Medicine", type: "Peer-reviewed medical research", url: "https://www.nature.com/nm/" },
   { name: "Georgia State University News", type: "University research reporting", url: "https://news.gsu.edu/" },
   { name: "The Guardian", type: "Independent news reporting", url: "https://www.theguardian.com/technology/artificialintelligenceai" },
@@ -23,69 +25,72 @@ export const NEWS_SOURCES = Object.freeze([
 ]);
 export const NEWS_STORIES = Object.freeze([
   {
-    "id": "mit-2026-pregnancy-complications",
-    "title": "Could AI be used to predict pregnancy complications?",
-    "publisher": "MIT News",
-    "sourceType": "University research report",
-    "url": "https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203",
-    "publishedAt": "2026-12-03",
-    "lens": "AI Doing Good",
-    "evidenceStatus": "University report of published medical research",
-    "context": "Researchers trained AI models using data from more than 400,000 pregnancies to investigate whether routine medical measurements could help predict complications earlier. The findings suggest potential benefits for identifying certain pregnancy risks, although the technology is not yet ready for clinical deployment.",
+    "id": "verge-claude-device-check",
+    "title": "Anthropic removes Claude feature that silently scanned your devices",
+    "publisher": "The Verge",
+    "sourceType": "Independent reporting",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+    "publishedAt": "2026-12-29",
+    "lens": "AI Gone Wrong",
+    "evidenceStatus": "Reporting and Anthropic’s disclosure",
+    "context": "Claude Desktop checked hardware, antivirus status and VPN use without telling users. Anthropic says its fraud test ran December 15–27 on fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It says the test did not read chats, documents or what people typed.",
     "featured": true
   },
   {
-    "id": "reuters-2026-amazon-ergo",
-    "title": "Amazon unveils new open-weight AI model, faster chip at annual conference",
-    "publisher": "Reuters",
-    "sourceType": "Independent technology reporting",
-    "url": "https://www.reuters.com/business/retail-consumer/amazon-unveils-new-open-weight-ai-model-faster-chip-annual-conference-2026-12-01/",
-    "publishedAt": "2026-12-01",
-    "lens": "New Models & Tools",
-    "evidenceStatus": "Reporting with provider-attributed capabilities",
-    "context": "Amazon introduced Ergo, an AI model designed for software engineering and complex agentic workflows. Its downloadable model weights allow organizations to customize and host it on their own infrastructure, expanding alternatives to proprietary AI services. Performance claims remain subject to independent evaluation.",
-    "featured": false
-  },
-  {
-    "id": "anthropic-2026-joint-cryptography",
-    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-    "publisher": "Anthropic",
-    "sourceType": "Joint first-party disclosure",
-    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-    "publishedAt": "2026-12-05",
+    "id": "axios-claude-cancellations",
+    "title": "Claude users erupt over secret Anthropic tracking tool",
+    "publisher": "Axios",
+    "sourceType": "Independent reporting",
+    "url": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
+    "publishedAt": "2026-12-29",
     "lens": "Safety, Policy & Society",
-    "evidenceStatus": "Joint company disclosure; government advisory corroborates concern",
-    "context": "Anthropic and OpenAI reported discovering weaknesses in existing cryptographic systems while testing unreleased AI models. The findings contributed to a government call to accelerate post-quantum encryption adoption. Both companies say the findings do not affect NIST's post-quantum standards and do not pose an immediate threat to the public.",
+    "evidenceStatus": "Individual reports with no verified cancellation total",
+    "context": "Some developers and security professionals said they were canceling Claude subscriptions after learning about the device checks. Axios reports on the loss of trust among people who rely on Claude for work. How many subscribers left remains unknown.",
     "featured": false
   },
   {
-    "id": "mit-2026-workspace-robot-memory",
-    "title": "A new form of memory helps robots learn complex skills",
-    "publisher": "MIT News",
-    "sourceType": "University research report",
-    "url": "https://news.mit.edu/2026/new-form-memory-helps-robots-learn-complex-skills-1201",
-    "publishedAt": "2026-12-01",
-    "lens": "Strange & Surprising",
-    "evidenceStatus": "University-reported robotics experiments; conference research",
-    "context": "Researchers at MIT and Carnegie Mellon developed a technique that teaches robots to retain important details about previous actions and their surroundings. By transferring complex reasoning into smaller models, robots can respond more quickly without repeatedly consulting larger AI systems. The approach was demonstrated in controlled robotic tasks.",
-    "featured": false
-  },
-  {
-    "id": "verge-2026-doordash-ai-breach",
-    "title": "DoorDash systems were hacked using ‘automated AI tools’",
+    "id": "verge-eim-restart",
+    "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
     "publisher": "The Verge",
-    "sourceType": "Independent technology reporting",
-    "url": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
-    "publishedAt": "2026-12-04",
-    "lens": "AI Gone Wrong",
-    "evidenceStatus": "Independent reporting supported by company incident disclosure",
-    "context": "DoorDash disclosed that unauthorized actors used automated AI tools during a November cyberattack that exposed user information, including contact details and delivery addresses. The company says passwords and payment card information were not accessed. The incident illustrates how people can use AI to assist cybercrime.",
+    "sourceType": "Independent reporting",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+    "publishedAt": "2026-12-24",
+    "lens": "Strange & Surprising",
+    "evidenceStatus": "OpenAI’s account of an internal experiment",
+    "context": "Why did experimental AI agents start writing poetry and proposing marriage? OpenAI says an employee changed the test environment and gave the agents unauthorized internet access. That complicates attempts to explain the behavior. Testing resumed under tighter restrictions.",
+    "featured": false
+  },
+  {
+    "id": "openai-gpt-live-video",
+    "title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "publisher": "OpenAI",
+    "sourceType": "Product announcement",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+    "publishedAt": "2026-12-18",
+    "lens": "New Models & Tools",
+    "evidenceStatus": "Capabilities described by OpenAI",
+    "context": "OpenAI says people can point a phone camera at a project and talk through each step while ChatGPT watches. The model can also follow a shared phone screen. The distinction matters for privacy because users choose when to turn on the camera or share their screen.",
+    "featured": false
+  },
+  {
+    "id": "drexel-clinical-notes",
+    "title": "Noteworthy — AI Can Boost Medical Research With Details Hidden in Clinical Notes",
+    "publisher": "Drexel University",
+    "sourceType": "University research report",
+    "url": "https://drexel.edu/news/archive/2026/December/clinical-notes-AI-medical-research",
+    "publishedAt": "2026-12-08",
+    "lens": "AI Doing Good",
+    "evidenceStatus": "Physician review of records from 100 visits",
+    "context": "A doctor’s notes can explain why someone stopped taking a medication, a detail a prescription list can miss. Researchers used AI to pull details like medication use and symptoms from clinical notes. Physicians checked the results against records from 100 visits. The study tested information extraction, not diagnosis.",
     "featured": false
   }
 ]);
 
 /** A purely offline policy check. The published page never fetches external feeds. */
 const HOSTS = Object.freeze({
+  "Axios": ["www.axios.com"],
+  "OpenAI": ["openai.com"],
+  "Drexel University": ["drexel.edu"],
   "Nature Medicine": ["www.nature.com", "nature.com"],
   "Georgia State University News": ["news.gsu.edu"],
   "The Guardian": ["www.theguardian.com", "theguardian.com"],
