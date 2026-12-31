@@ -1,37 +1,37 @@
 {
   "schemaVersion": "news-snapshot-v1",
-  "publishedAt": "2026-12-30T18:31:44.245Z",
+  "publishedAt": "2026-12-31T18:52:43.566Z",
   "featuredArticleId": null,
   "sourceStatuses": [
     {
       "sourceId": "mit_news_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-30T18:31:44.245Z"
+      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
     },
     {
       "sourceId": "arxiv_cs_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-30T18:31:44.245Z"
+      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
     },
     {
       "sourceId": "verge_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-30T18:31:44.245Z"
+      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
     },
     {
       "sourceId": "openai_news",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-30T18:31:44.245Z"
+      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
     },
     {
       "sourceId": "google_deepmind_blog",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-30T18:31:44.245Z"
+      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
     },
     {
       "sourceId": "techcrunch_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-30T18:31:44.245Z"
+      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
     },
     {
       "sourceId": "mit_technology_review_ai",
@@ -45,6 +45,146 @@
     }
   ],
   "articles": [
+    {
+      "id": "news_cf008ea6f15f1ba291dfc34b",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "The AI graveyard: a running list of projects and startups that didn&#8217;t make it",
+      "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+      "publishedAt": "2026-12-31T18:30:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_79b78f37bb4b0b2fb28221d6",
+      "sourceId": "mit_news_ai",
+      "publisher": "MIT News",
+      "sourceType": "university",
+      "title": "AI-powered approach could unlock more powerful magnets for fusion energy",
+      "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+      "publishedAt": "2026-12-31T16:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_403a4e9a3fff0a04a20e609b",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "2026’s biggest power play",
+      "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+      "publishedAt": "2026-12-31T12:00:00.000Z",
+      "updatedAt": "2026-12-28T15:41:27.000Z",
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_00f28b5fb016675afb898af5",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "From Context Distillation to Latent Memory Management: Selecting and Activating Distilled Memories",
+      "url": "https://arxiv.org/abs/2605.28889",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_00f90625348a691eeb6a8c27",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "KissChess: Two Paths to Victory",
+      "url": "https://arxiv.org/abs/2612.41516",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_01168b7822dd481a0cf51f35",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "What the Trading Desk Knows: Knowledge and Practice Gaps in LLM Option Valuation",
+      "url": "https://arxiv.org/abs/2612.47398",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_01187492357c3a371eb6cf0e",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Selective Answer Replacement in Frozen Language Models",
+      "url": "https://arxiv.org/abs/2612.48651",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_01211822cb80436213ae3976",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO",
+      "url": "https://arxiv.org/abs/2612.47436",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_012a4170ee153fd3dfb0100a",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "How Many Answers Should We Retry: The Limits of Re-optimization after Conformal Calibration",
+      "url": "https://arxiv.org/abs/2612.49050",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_0146aa4f2320d779947aaa10",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Between Randomness and Meaning - Random projections are better than Self-Supervised Pretraining more often than you think",
+      "url": "https://arxiv.org/abs/2612.48837",
+      "publishedAt": "2026-12-31T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
     {
       "id": "news_2f8683ff83a89c2804ae17d0",
       "sourceId": "techcrunch_ai",
@@ -113,104 +253,6 @@
       "firstSeenAt": "2026-12-30T18:31:44.245Z",
       "lens": null,
       "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_000a131a8bbbe4bdaf5e6341",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Human-Readable Values Improve Hallucination Detection by Decision Models: A Pre-Specified Study of Tool-Result Formats for Reply Validation",
-      "url": "https://arxiv.org/abs/2612.46346",
-      "publishedAt": "2026-12-30T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-30T18:31:44.245Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_0013872b59fb2c578caf8d7a",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "HistBound: Checking and Enforcing Authorization History Scopes for Persistent LLM Agents",
-      "url": "https://arxiv.org/abs/2612.45906",
-      "publishedAt": "2026-12-30T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-30T18:31:44.245Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_01bb619ea0b0228d17795db5",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Political Cycles in AI Safety Research",
-      "url": "https://arxiv.org/abs/2612.46833",
-      "publishedAt": "2026-12-30T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-30T18:31:44.245Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_02dfec9930bf0a3aa03aa044",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "CreaThink: Teaching LLMs How to Think Creatively for Scientific Ideation",
-      "url": "https://arxiv.org/abs/2612.45905",
-      "publishedAt": "2026-12-30T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-30T18:31:44.245Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_034d321f632fa951a436dc01",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "SkillFlow: Flow-Driven Recursive Skill Evolution for Agentic Orchestration",
-      "url": "https://arxiv.org/abs/2605.14089",
-      "publishedAt": "2026-12-30T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-30T18:31:44.245Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_03612b0f34c32ac47c67e601",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "RPSD: Retrieval-Privileged On-Policy Self-Distillation with Optimal Transport",
-      "url": "https://arxiv.org/abs/2610.37281",
-      "publishedAt": "2026-12-30T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-30T18:31:44.245Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_03bd3b6c81bd41857d1f6cfc",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "AlterVLA: A Vision-Language-Action Model with Latent Temporal Change Prediction for Autonomous Driving",
-      "url": "https://arxiv.org/abs/2612.46243",
-      "publishedAt": "2026-12-30T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-30T18:31:44.245Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
       "editorialNote": null
     },
     {
@@ -284,20 +326,6 @@
       "editorialNote": null
     },
     {
-      "id": "news_12e59ca9689534f90279828f",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "AI will get cheaper to use, and pricier to build, in 2027",
-      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
-      "publishedAt": "2026-12-29T15:45:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-29T18:55:28.609Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
       "id": "news_aa08803e59439aa74ce19f66",
       "sourceId": "verge_ai",
       "publisher": "The Verge",
@@ -306,20 +334,6 @@
       "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
       "publishedAt": "2026-12-29T13:57:14.000Z",
       "updatedAt": "2026-12-29T14:14:03.000Z",
-      "firstSeenAt": "2026-12-29T18:55:28.609Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_6b78b8512e0abd59eaae3b03",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "Claude’s office suite is a logical step toward workplace slopification",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
-      "publishedAt": "2026-12-29T13:00:00.000Z",
-      "updatedAt": "2026-12-30T16:07:27.000Z",
       "firstSeenAt": "2026-12-29T18:55:28.609Z",
       "lens": null,
       "evidenceStatus": "unreviewed",
@@ -589,20 +603,6 @@
       "firstSeenAt": "2026-12-16T05:04:44.864Z",
       "lens": null,
       "evidenceStatus": "attributed_primary_source",
-      "editorialNote": null
-    },
-    {
-      "id": "news_6346a2be5274cd2d6e113ce1",
-      "sourceId": "mit_news_ai",
-      "publisher": "MIT News",
-      "sourceType": "university",
-      "title": "Dan Huttenlocher to step down as dean of the MIT Schwarzman College of Computing",
-      "url": "https://news.mit.edu/2026/dan-huttenlocher-steps-down-dean-mit-schwarzman-college-computing-1214",
-      "publishedAt": "2026-12-14T18:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-15T08:45:02.844Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
       "editorialNote": null
     }
   ]
