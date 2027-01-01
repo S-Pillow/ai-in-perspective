@@ -1,37 +1,37 @@
 {
   "schemaVersion": "news-snapshot-v1",
-  "publishedAt": "2026-12-31T18:52:43.566Z",
+  "publishedAt": "2027-01-01T18:54:09.103Z",
   "featuredArticleId": null,
   "sourceStatuses": [
     {
       "sourceId": "mit_news_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
+      "lastSuccessfulAt": "2027-01-01T18:54:09.103Z"
     },
     {
       "sourceId": "arxiv_cs_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
+      "lastSuccessfulAt": "2027-01-01T18:54:09.103Z"
     },
     {
       "sourceId": "verge_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
+      "lastSuccessfulAt": "2027-01-01T18:54:09.103Z"
     },
     {
       "sourceId": "openai_news",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
+      "lastSuccessfulAt": "2027-01-01T18:54:09.103Z"
     },
     {
       "sourceId": "google_deepmind_blog",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
+      "lastSuccessfulAt": "2027-01-01T18:54:09.103Z"
     },
     {
       "sourceId": "techcrunch_ai",
       "state": "ok",
-      "lastSuccessfulAt": "2026-12-31T18:52:43.566Z"
+      "lastSuccessfulAt": "2027-01-01T18:54:09.103Z"
     },
     {
       "sourceId": "mit_technology_review_ai",
@@ -45,6 +45,160 @@
     }
   ],
   "articles": [
+    {
+      "id": "news_8d4751b29ec6d946680cbf44",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "How to regain control of your feed if you’re sticking with social media",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "publishedAt": "2027-01-01T18:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2027-01-01T18:54:09.103Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_f57b6398928f693e6635345f",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "publishedAt": "2027-01-01T16:56:47.000Z",
+      "updatedAt": "2027-01-01T16:56:47.000Z",
+      "firstSeenAt": "2027-01-01T18:54:09.103Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_341d41f94575e3d112ced0c4",
+      "sourceId": "verge_ai",
+      "publisher": "The Verge",
+      "sourceType": "independent_reporting",
+      "title": "Meet the new tech laws of 2027",
+      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+      "publishedAt": "2027-01-01T13:00:00.000Z",
+      "updatedAt": "2026-12-23T22:19:03.000Z",
+      "firstSeenAt": "2027-01-01T18:54:09.103Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
+    {
+      "id": "news_00f28b5fb016675afb898af5",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "From Context Distillation to Latent Memory Management: Selecting and Activating Distilled Memories",
+      "url": "https://arxiv.org/abs/2605.28889",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2026-12-31T18:52:43.566Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_00fdfd88da5d538fc3de44ad",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
+      "url": "https://arxiv.org/abs/2612.49257",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2027-01-01T18:54:09.103Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_01678b7651f17a6166cc3de6",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "E-CONAN Framework for Evaluating Textual Generative Models",
+      "url": "https://arxiv.org/abs/2612.50213",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2027-01-01T18:54:09.103Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_0173c4b2f8ffe10de9422f2a",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "LABSHIELD: A Multimodal Benchmark for Safety-Aware Reasoning and Planning in Chemical Laboratories",
+      "url": "https://arxiv.org/abs/2603.11987",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2027-01-01T18:54:09.103Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_01d058555701bbca4e2a7218",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
+      "url": "https://arxiv.org/abs/2612.49295",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2027-01-01T18:54:09.103Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_04ec4d02fab6a90b2400e8ca",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "LDBPNT: Learnable dominant belief-preserving negation transformation for heterogeneous frames open-world information fusion based on Dempster-Shafer theory of evidence",
+      "url": "https://arxiv.org/abs/2508.08075",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2027-01-01T18:54:09.103Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_05097e11588652cde06c5027",
+      "sourceId": "arxiv_cs_ai",
+      "publisher": "arXiv",
+      "sourceType": "preprint",
+      "title": "SMART: Verifiable LLM-Agent Calculations for Interacting Electrons in Low-Dimensional Materials",
+      "url": "https://arxiv.org/abs/2612.49673",
+      "publishedAt": "2027-01-01T05:00:00.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2027-01-01T18:54:09.103Z",
+      "lens": null,
+      "evidenceStatus": "preprint",
+      "editorialNote": null
+    },
+    {
+      "id": "news_b7ad6541b117e2a2c6ccd454",
+      "sourceId": "techcrunch_ai",
+      "publisher": "TechCrunch",
+      "sourceType": "independent_reporting",
+      "title": "AI is coming up with math that even experts find strange",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "publishedAt": "2026-12-31T19:27:58.000Z",
+      "updatedAt": null,
+      "firstSeenAt": "2027-01-01T18:54:09.103Z",
+      "lens": null,
+      "evidenceStatus": "unreviewed",
+      "editorialNote": null
+    },
     {
       "id": "news_cf008ea6f15f1ba291dfc34b",
       "sourceId": "techcrunch_ai",
@@ -81,108 +235,10 @@
       "title": "2026’s biggest power play",
       "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
       "publishedAt": "2026-12-31T12:00:00.000Z",
-      "updatedAt": "2026-12-28T15:41:27.000Z",
+      "updatedAt": "2026-12-31T22:50:12.000Z",
       "firstSeenAt": "2026-12-31T18:52:43.566Z",
       "lens": null,
       "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_00f28b5fb016675afb898af5",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "From Context Distillation to Latent Memory Management: Selecting and Activating Distilled Memories",
-      "url": "https://arxiv.org/abs/2605.28889",
-      "publishedAt": "2026-12-31T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-31T18:52:43.566Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_00f90625348a691eeb6a8c27",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "KissChess: Two Paths to Victory",
-      "url": "https://arxiv.org/abs/2612.41516",
-      "publishedAt": "2026-12-31T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-31T18:52:43.566Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_01168b7822dd481a0cf51f35",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "What the Trading Desk Knows: Knowledge and Practice Gaps in LLM Option Valuation",
-      "url": "https://arxiv.org/abs/2612.47398",
-      "publishedAt": "2026-12-31T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-31T18:52:43.566Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_01187492357c3a371eb6cf0e",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Selective Answer Replacement in Frozen Language Models",
-      "url": "https://arxiv.org/abs/2612.48651",
-      "publishedAt": "2026-12-31T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-31T18:52:43.566Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_01211822cb80436213ae3976",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Do Successful World Model Rollouts Survive Action Replay? A Paired Analysis of Vision-Language-Action Policies in LIBERO",
-      "url": "https://arxiv.org/abs/2612.47436",
-      "publishedAt": "2026-12-31T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-31T18:52:43.566Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_012a4170ee153fd3dfb0100a",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "How Many Answers Should We Retry: The Limits of Re-optimization after Conformal Calibration",
-      "url": "https://arxiv.org/abs/2612.49050",
-      "publishedAt": "2026-12-31T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-31T18:52:43.566Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
-      "editorialNote": null
-    },
-    {
-      "id": "news_0146aa4f2320d779947aaa10",
-      "sourceId": "arxiv_cs_ai",
-      "publisher": "arXiv",
-      "sourceType": "preprint",
-      "title": "Between Randomness and Meaning - Random projections are better than Self-Supervised Pretraining more often than you think",
-      "url": "https://arxiv.org/abs/2612.48837",
-      "publishedAt": "2026-12-31T05:00:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-31T18:52:43.566Z",
-      "lens": null,
-      "evidenceStatus": "preprint",
       "editorialNote": null
     },
     {
@@ -279,62 +335,6 @@
       "publishedAt": "2026-12-29T23:23:56.000Z",
       "updatedAt": null,
       "firstSeenAt": "2026-12-30T18:31:44.245Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_543e4a9d31d284542c2edb71",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-      "publishedAt": "2026-12-29T22:44:41.000Z",
-      "updatedAt": "2026-12-29T23:02:50.000Z",
-      "firstSeenAt": "2026-12-30T18:31:44.245Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_eebeba279ecf2899a25a432c",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
-      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
-      "publishedAt": "2026-12-29T20:15:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-30T18:31:44.245Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_09aad6bdd4d106bba376bb11",
-      "sourceId": "techcrunch_ai",
-      "publisher": "TechCrunch",
-      "sourceType": "independent_reporting",
-      "title": "Nvidia&#8217;s biggest startup bets since 2023, from AI labs to robots",
-      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
-      "publishedAt": "2026-12-29T16:05:00.000Z",
-      "updatedAt": null,
-      "firstSeenAt": "2026-12-29T18:55:28.609Z",
-      "lens": null,
-      "evidenceStatus": "unreviewed",
-      "editorialNote": null
-    },
-    {
-      "id": "news_aa08803e59439aa74ce19f66",
-      "sourceId": "verge_ai",
-      "publisher": "The Verge",
-      "sourceType": "independent_reporting",
-      "title": "PlayStation has been training AI on your personal data for months",
-      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-      "publishedAt": "2026-12-29T13:57:14.000Z",
-      "updatedAt": "2026-12-29T14:14:03.000Z",
-      "firstSeenAt": "2026-12-29T18:55:28.609Z",
       "lens": null,
       "evidenceStatus": "unreviewed",
       "editorialNote": null
